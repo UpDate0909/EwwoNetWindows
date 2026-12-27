@@ -134,12 +134,7 @@ func (r *Router) HandleTunTargetForApp(ctx context.Context, dstAddr, sni, appNam
 		androidPreferOverseas := !isYouTubeHost && isAndroidNoKernelOverseasPreferred(runtime.GOOS, kernelActive, cfg, r.hasHealthyOverseasForMobile())
 		videoCooldown := (cfg.OverseasEnabled && (isVideoHost || (isYouTubeHost && !kernelActive)) && r.isDesyncTargetInCooldown(targetLabel, kernelActive)) ||
 			(isVideoHost && r.isYouTubeMediaOverseasActive(cfg))
-		preferOverseasTool := false
-		if cfg.OverseasEnabled && r.channelSelector != nil {
-			if ranked := r.channelSelector.RankedTools(ch, targetLabel, appName, r.toolAvailability()); len(ranked) > 0 && ranked[0] != ToolDesync && ranked[0] != ToolDirect {
-				preferOverseasTool = true
-			}
-		}
+		preferOverseasTool := r.shouldPreferOverseasOverDesync(cfg, ch, targetLabel, appName, isYouTubeHost)
 		if androidPreferOverseas || videoCooldown || preferOverseasTool {
 			overAddr := overseasDialAddrForTarget(dstAddr, targetLabel)
 			if overConn, node, overErr := r.dialOverseasForTarget(ctx, overAddr, targetLabel, appName); overErr == nil {
@@ -147,7 +142,11 @@ func (r *Router) HandleTunTargetForApp(ctx context.Context, dstAddr, sni, appNam
 				if androidPreferOverseas {
 					reason = "android no-kernel overseas preference"
 				} else if preferOverseasTool && !videoCooldown {
-					reason = "autonomous channel selector prefers faster tunnel over desync"
+					if isYouTubeHost && cfg.YouTubeDesync {
+						reason = "desync tool cooldown active; routing via overseas tunnel"
+					} else {
+						reason = "autonomous channel selector prefers faster tunnel over desync"
+					}
 				}
 				telemetry.RecordAutoHeal(targetLabel, "overseas_fallback", reason)
 				return r.wrapOverseasTunConnForApp(overConn, overAddr, targetLabel, appName, node, start, !isProtectedDesyncDomain(cfg, targetLabel)), nil

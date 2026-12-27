@@ -249,6 +249,21 @@ func fastMediaSpeedTier(n harvester.ProxyNode) int {
 	return 6
 }
 
+// youtubeRUOverlapCountryRank gives a soft preference (never a whitelist!) on YouTube
+// overseas fallback to non-blacklisted countries with high RU/EU catalog overlap so both
+// RU/CIS-licensed and Western videos stay playable. DE is ranked first due to broad free-pool
+// availability and catalog overlap. All other non-blacklisted countries remain eligible at rank 2.
+func youtubeRUOverlapCountryRank(cc string) int {
+	switch strings.ToUpper(strings.TrimSpace(cc)) {
+	case "DE":
+		return 0
+	case "CZ", "LV", "LT", "EE", "IL", "AM", "GE", "KZ":
+		return 1
+	default:
+		return 2
+	}
+}
+
 func (m *ProtocolManager) listFastMediaCandidates(limit int, excluded map[string]bool) []harvester.ProxyNode {
 	if limit <= 0 {
 		limit = 6
@@ -333,12 +348,6 @@ func (m *ProtocolManager) listFastMediaCandidates(limit int, excluded map[string
 				return actA
 			}
 		}
-		if a.SpeedMbps != b.SpeedMbps {
-			return a.SpeedMbps > b.SpeedMbps
-		}
-		if a.UploadMbps != b.UploadMbps {
-			return a.UploadMbps > b.UploadMbps
-		}
 		if vi, vj := nodeVerificationTier(a), nodeVerificationTier(b); vi != vj {
 			return vi < vj
 		}
@@ -353,6 +362,18 @@ func (m *ProtocolManager) listFastMediaCandidates(limit int, excluded map[string
 			if quicA != quicB {
 				return !quicA
 			}
+		}
+		// Within the same speed tier and safety/encryption class, softly prefer DE and
+		// RU/EU-overlap countries for YouTube overseas fallback without excluding any
+		// non-blacklisted country worldwide.
+		if ra, rb := youtubeRUOverlapCountryRank(a.CountryCode), youtubeRUOverlapCountryRank(b.CountryCode); ra != rb {
+			return ra < rb
+		}
+		if a.SpeedMbps != b.SpeedMbps {
+			return a.SpeedMbps > b.SpeedMbps
+		}
+		if a.UploadMbps != b.UploadMbps {
+			return a.UploadMbps > b.UploadMbps
 		}
 		return compareNodesByLatency(a, b)
 	})

@@ -1,3 +1,10 @@
+## [2.10.266] - 2026-12-27
+
+### Автоматическое устранение гео-блока YouTube на RU/СНГ-видео без ручных переключений
+- `internal/router/channel_selector.go`, `router_desync.go`, `router_tun.go`: добавлены `ChannelToolSelector.IsToolInCooldown` и общий helper `Router.shouldPreferOverseasOverDesync`. При включённом `YouTubeDesync` YouTube/GoogleVideo больше не уводится превентивно с прямого `laneDesync` на зарубежный прокси (`CH`/`IT`) только из-за более высокого score/скорости прокси (что вызывало ошибку «Владелец видео запретил его просмотр в вашей стране» на видео вроде `watch?v=9RRKpgskcAE` и на часы «замораживало» `ToolDesync` со старым `ping_ms: 2000`). Переход на overseas теперь выполняется строго при реальном активном кулдауне `ToolDesync`, cooldown/throttle `googlevideo.com` или `YouTubeDesync = false`; после истечения кулдауна YouTube автоматически снова пробует прямой `laneDesync`.
+- `internal/protocols/manager/manager_candidates.go`: добавлена мягкая приоритезация `youtubeRUOverlapCountryRank` в `listFastMediaCandidates` (строго без белых списков — все не-чёрносписочные страны мира остаются доступны, `RU`/`BY` по-прежнему жёстко заблокированы). Внутри одного скоростного тира и класса шифрования/верификации при откате YouTube на overseas в первую очередь выбираются `DE` (ранг 0), затем `CZ, LV, LT, EE, IL, AM, GE, KZ` (ранг 1), затем остальные страны (ранг 2).
+- Добавлены unit-тесты `internal/router/youtube_desync_retention_test.go` и `internal/protocols/manager/youtube_country_pref_test.go`; обновлён тест `TestRouter_ZeroByteAndMidTLSStallDemotesMASQUEInChannelSelector`.
+
 ## [2.10.265] - 2026-12-27
 
 ### Автообновление через GitHub Releases и применение при следующем запуске
@@ -4258,7 +4265,7 @@ outer.go мгновенно восстанавливают исходный до
 **Издатель:** UpDate0909 | **Telegram:** https://t.me/UpDate0909 (@UpDate0909)
 
 ### 🛡️ 1. Внедрение глобального скилла и правил контроля качества (QA Code Auditor Mandate):
-- Разработан и внедрен специализированный глобальный скилл `qa-code-auditor` (`C:\Users\<user>\.gemini\config\skills\qa-code-auditor\SKILL.md`), объединяющий 6 открытых архитектур QA-агентов (MetaGPT QAEngineer, Qodo PR-Agent, Zero-Mock Testing, Microsoft AutoDev, Chaos & Resilience QA, Win32 UX QA).
+- Разработан и внедрен специализированный глобальный скилл `qa-code-auditor` (`%USERPROFILE%\.gemini\config\skills\qa-code-auditor\SKILL.md`), объединяющий 6 открытых архитектур QA-агентов (MetaGPT QAEngineer, Qodo PR-Agent, Zero-Mock Testing, Microsoft AutoDev, Chaos & Resilience QA, Win32 UX QA).
 - Закреплен жесткий запрет любых программных имитаций, визуальных заглушек и генераторов случайных чисел вместо реального сетевого трафика и пинга.
 - Введено правило категорического запрета «слепых багфиксов»: ошибка считается устраненной только после сквозной проверки бинарников в реальной установленной среде `C:\Program Files\EwwoNet`.
 
@@ -6684,7 +6691,7 @@ etstack.
      * Все текстовые элементы формы (`this.Text`, заголовок `lblTitle.Text`, описания ярлыков Рабочего стола и меню Пуск, строка запуска служб `SetStatus`) теперь используют исключительно единую константу `VersionName`.  
      * Аналогичная константа `VersionName` зафиксирована в трей-клиенте `src_tray/EwwoNetTray.cs` для текста всплывающих подсказок и оповещений трея.  
 2. **Обновление глобальных правил и регламентов версионирования (Mandate Expansion):**  
-   * В правила `PROJECT_RULES.md`, `C:\WORKprogect\EwwoNet\GEMINI.md` и глобальный файл инструкций `C:\Users\<user>\.gemini\GEMINI.md` добавлено строгое обязательное требование: при повышении версии программы агент обязан обновлять номер версии не только в метаданных и бинарниках, но и **в заголовках окон графических инсталляторов, формах, текстах надписей и реестровых ключах деинсталляции**.  
+   * В правила `PROJECT_RULES.md`, `C:\WORKprogect\EwwoNet\GEMINI.md` и глобальный файл инструкций `%USERPROFILE%\.gemini\GEMINI.md` добавлено строгое обязательное требование: при повышении версии программы агент обязан обновлять номер версии не только в метаданных и бинарниках, но и **в заголовках окон графических инсталляторов, формах, текстах надписей и реестровых ключах деинсталляции**.  
 
 ---
 

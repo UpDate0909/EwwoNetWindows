@@ -1,4 +1,4 @@
-// EwwoNet Web Dashboard Controller v2.10.265 (Ewwo)
+// EwwoNet Web Dashboard Controller v2.10.266 (Ewwo)
 const COUNTRY_NAMES_RU = {
   'DE': 'Германия', 'NL': 'Нидерланды', 'FR': 'Франция', 'SE': 'Швеция',
   'US': 'США', 'GB': 'Великобритания', 'UK': 'Великобритания', 'AT': 'Австрия',
@@ -133,7 +133,7 @@ function setLed(id, on) {
 
 
 
-// EwwoNet Pro v2.10.265 — Dynamic Cybernetic Interface
+// EwwoNet Pro v2.10.266 — Dynamic Cybernetic Interface
 
 
 

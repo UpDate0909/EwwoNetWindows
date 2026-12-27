@@ -47,8 +47,8 @@ func buildTestLNK(targetPath string) []byte {
 }
 
 func TestDefaultsAndZeroWhitelist(t *testing.T) {
-	if Version != "2.10.265" {
-		t.Fatalf("expected Version 2.10.265, got %q", Version)
+	if Version != "2.10.266" {
+		t.Fatalf("expected Version 2.10.266, got %q", Version)
 	}
 	if CurrentConfigSchemaVersion != 2 {
 		t.Fatalf("expected CurrentConfigSchemaVersion 2, got %d", CurrentConfigSchemaVersion)
@@ -494,8 +494,8 @@ func TestSetConfigPathAfterCorruptLoadAndGetInsideUpdate(t *testing.T) {
 }
 
 func TestAntigravityAllowedCountriesAndAutoTakeover(t *testing.T) {
-	if Version != "2.10.265" {
-		t.Fatalf("Version = %q, want 2.10.265", Version)
+	if Version != "2.10.266" {
+		t.Fatalf("Version = %q, want 2.10.266", Version)
 	}
 	cfg := DefaultConfig()
 	if !cfg.AutoTakeoverConflicts {

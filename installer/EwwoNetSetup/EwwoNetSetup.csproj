@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <AssemblyName>EwwoNet_v2.10.265_Setup</AssemblyName>
-    <Version>2.10.265</Version>
+    <AssemblyName>EwwoNet_v2.10.266_Setup</AssemblyName>
+    <Version>2.10.266</Version>
     <Company>Ewwo</Company>
     <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
     <OutputType>WinExe</OutputType>

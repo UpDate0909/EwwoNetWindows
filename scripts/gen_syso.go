@@ -14,7 +14,7 @@ import (
 )
 
 func main() {
-	versionFlag := flag.String("version", "2.10.265", "Semantic version Major.Minor.Patch[.Build]")
+	versionFlag := flag.String("version", "2.10.266", "Semantic version Major.Minor.Patch[.Build]")
 	companyFlag := flag.String("company", "Ewwo", "CompanyName / Publisher")
 	productFlag := flag.String("product", "EwwoNet", "ProductName")
 	descFlag := flag.String("description", "EwwoNet Core Engine", "FileDescription")

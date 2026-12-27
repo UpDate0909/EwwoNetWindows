@@ -18,7 +18,7 @@ import (
 )
 
 // Version is the EwwoNet core version, injectable at build time via -ldflags.
-var Version = "2.10.265"
+var Version = "2.10.266"
 
 // CurrentConfigSchemaVersion is the persisted JSON schema revision for AppConfig migrations.
 const CurrentConfigSchemaVersion = 2
@@ -128,7 +128,7 @@ var (
 	configPath string
 )
 
-// DefaultConfig returns a fresh AppConfig populated with EwwoNet v2.10.265 defaults.
+// DefaultConfig returns a fresh AppConfig populated with EwwoNet v2.10.266 defaults.
 func DefaultConfig() AppConfig {
 	return AppConfig{
 		ConfigSchemaVersion:         CurrentConfigSchemaVersion,

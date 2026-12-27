@@ -421,6 +421,24 @@ func (r *Router) tryDesyncStandbyFailoverForTarget(ctx context.Context, targetAd
 	return nil, nil, desync.Strategy{}, 0, lastErr
 }
 
+func (r *Router) shouldPreferOverseasOverDesync(cfg config.AppConfig, ch ChannelClass, targetLabel, appName string, isYouTubeHost bool) bool {
+	if !cfg.OverseasEnabled || r == nil || r.channelSelector == nil {
+		return false
+	}
+	ranked := r.channelSelector.RankedTools(ch, targetLabel, appName, r.toolAvailability())
+	if len(ranked) == 0 || ranked[0] == ToolDesync || ranked[0] == ToolDirect {
+		return false
+	}
+	// When YouTubeDesync is enabled, keep YouTube/GoogleVideo on direct desync unless
+	// ToolDesync is actually in an active failure cooldown. Preemptively diverting YouTube
+	// onto an overseas proxy merely because a tunnel scored faster causes geo-blocks on
+	// RU/CIS-licensed videos (e.g. watch?v=9RRKpgskcAE) and permanently starves ToolDesync.
+	if isYouTubeHost && cfg.YouTubeDesync && !r.channelSelector.IsToolInCooldown(ch, ToolDesync) {
+		return false
+	}
+	return true
+}
+
 func (r *Router) executeDesyncOrFallback(
 	ctx context.Context,
 	client net.Conn,
@@ -445,16 +463,15 @@ func (r *Router) executeDesyncOrFallback(
 		established bool
 		firstChunk  = initialPayload
 	)
-	preferOverseasTool := false
-	if cfg.OverseasEnabled && r.channelSelector != nil {
-		if ranked := r.channelSelector.RankedTools(ch, targetLabel, appName, r.toolAvailability()); len(ranked) > 0 && ranked[0] != ToolDesync && ranked[0] != ToolDirect {
-			preferOverseasTool = true
-		}
-	}
+	preferOverseasTool := r.shouldPreferOverseasOverDesync(cfg, ch, targetLabel, appName, isYouTubeHost)
 	if cfg.OverseasEnabled && (isVideoHost || (isYouTubeHost && !kernelActive)) && r.isDesyncTargetInCooldown(targetLabel, kernelActive) {
 		err = errors.New("video shard desync cooldown active")
 	} else if preferOverseasTool {
-		err = errors.New("autonomous channel selector prefers faster tunnel over desync")
+		if isYouTubeHost && cfg.YouTubeDesync {
+			err = errors.New("desync tool cooldown active; routing via overseas tunnel")
+		} else {
+			err = errors.New("autonomous channel selector prefers faster tunnel over desync")
+		}
 	} else {
 		r.allowKernelTarget(targetAddr, targetLabel)
 		dialCtx, cancel := context.WithTimeout(ctx, 2500*time.Millisecond)

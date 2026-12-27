@@ -402,6 +402,21 @@ func (s *ChannelToolSelector) RecordFailure(ch ChannelClass, tool TransportTool,
 	st.CooldownUntil = now.Add(cd)
 }
 
+// IsToolInCooldown reports whether (ch, tool) is currently in an active failure cooldown.
+func (s *ChannelToolSelector) IsToolInCooldown(ch ChannelClass, tool TransportTool) bool {
+	if s == nil {
+		return false
+	}
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	chStats := s.stats[ch]
+	if chStats == nil {
+		return false
+	}
+	st := chStats[tool]
+	return st != nil && !st.CooldownUntil.IsZero() && s.nowFn().Before(st.CooldownUntil)
+}
+
 // BestTool selects the highest-scoring available, allowed, non-cooled-down tool
 // for the given channel, target host, and app name. If all eligible tools are in
 // cooldown, it selects the tool whose cooldown expires soonest.

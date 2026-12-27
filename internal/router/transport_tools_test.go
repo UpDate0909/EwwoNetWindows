@@ -1120,7 +1120,8 @@ func TestRouter_ZeroByteAndMidTLSStallDemotesMASQUEInChannelSelector(t *testing.
 		}
 	}
 
-	// 2. Seed ChannelYouTube so ToolMASQUE is initially #1 ahead of ToolTier0Proxy, then start Router.
+	// 2. Seed ChannelYouTube with ToolDesync in failure cooldown and ToolMASQUE ahead of ToolTier0Proxy, then start Router.
+	rtr.ChannelSelector().RecordFailure(ChannelYouTube, ToolDesync, errors.New("desync unavailable"))
 	rtr.ChannelSelector().RecordSuccess(ChannelYouTube, ToolMASQUE, 10, 80.0, 80.0)
 	rtr.ChannelSelector().RecordSuccess(ChannelYouTube, ToolTier0Proxy, 150, 25.0, 20.0)
 
