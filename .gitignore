@@ -1,0 +1,9 @@
+﻿dist/
+build/
+*.exe
+!assets/*.dll
+*.log
+*.bak
+.worktrees/
+EwwoNet2/
+graphify-out/

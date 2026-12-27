@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>EwwoNet v2.10.265 — Сетевой ускоритель</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="stylesheet" href="style.css?v=2.10.265">
+</head>
+<body class="cyber-body">
+  <!-- Dynamic Ambient Background Glows -->
+  <div class="cyber-bg-grid"></div>
+  <div class="cyber-glow-orb orb-1"></div>
+  <div class="cyber-glow-orb orb-2"></div>
+  <div class="cyber-glow-orb orb-3"></div>
+
+  <div class="app-viewport">
+    <!-- Compact Cyber Top Header Bar -->
+    <header class="cyber-header">
+      <div class="brand-zone" onclick="switchTab('tab-home')">
+        <div class="quantum-logo">
+          <div class="logo-ring outer"></div>
+          <div class="logo-ring inner"></div>
+          <div class="logo-core"></div>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">EWWONET <span class="badge-version" onclick="event.stopPropagation(); checkAppUpdate()" style="cursor: pointer;" title="Нажмите для проверки обновлений">v2.10.265</span></div>
+        </div>
+      </div>
+
+      <div class="header-badges">
+        <button type="button" class="update-pill-btn" id="btnAppUpdate" onclick="onAppUpdateButtonClick()" style="display: none;" title="Обновление загружено в фоне и готово к установке">
+          <span id="icoAppUpdate">⬇</span>
+          <span id="txtAppUpdate">Обновить</span>
+        </button>
+        <button class="status-pill-btn active" id="badgeGlobalStatus" onclick="toggleMaster()" title="Включение / выключение программы">
+          <span class="pulsar-dot" id="dotGlobalStatus"></span>
+          <span id="txtGlobalStatus">Система работает</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== TAB 1: HOME (COMPACT ZERO-SCROLL DASHBOARD) ==================== -->
+    <main id="tab-home" class="tab-pane active">
+      <!-- 0. Compact Master Core Strip + Warmup Progress + Live Telemetry -->
+      <div class="core-compact-card">
+        <button type="button" class="core-compact-btn active" id="btnQuantumPower" onclick="toggleMaster()" title="Нажмите для включения или отключения EwwoNet">
+          <span class="core-compact-dot">⏻</span>
+          <div class="core-compact-texts">
+            <div class="core-compact-state" id="lblCoreState">АКТИВНО : РАБОТАЕТ</div>
+            <div class="core-compact-desc" id="lblReactorDesc">Автономное ускорение и защита трафика</div>
+          </div>
+          <span class="core-compact-action" id="lblCoreBtn">ОТКЛЮЧИТЬ</span>
+        </button>
+
+        <div class="warmup-banner" id="warmupWidget">
+          <div class="warmup-header-row">
+            <div class="warmup-title">
+              <span class="pulsar-warmup"></span>
+              <span id="warmupStatusLabel">⚡ Калибровка шлюзов...</span>
+            </div>
+            <span class="warmup-percentage" id="warmupPercentText">0%</span>
+          </div>
+          <div class="warmup-bar-track">
+            <div class="warmup-bar-fill" id="warmupBarFill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="telemetry-dock compact-dock">
+          <div class="telemetry-cell">
+            <span class="cell-label">↑ ОТДАНО</span>
+            <span class="cell-data highlight-green" id="valBytesUp">0 B</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="cell-label">↓ ПРИНЯТО</span>
+            <span class="cell-data highlight-cyan" id="valBytesDown">0 B</span>
+          </div>
+          <div class="telemetry-cell">
+            <span class="cell-label">ПРОТОКОЛ</span>
+            <span class="cell-data highlight-purple" id="valActiveProto">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1. Unified Country & Egress IP Interactive Card (1-Click to Countries) -->
+      <div class="status-card status-card-wide card-interactive" onclick="switchTab('tab-countries')" title="Нажмите, чтобы выбрать страну выходного шлюза">
+        <div class="status-card-top">
+          <div class="card-icon-wrap" id="homeEgressFlag">🌐</div>
+          <div class="card-badge-group">
+            <span class="badge-mini" id="homeNodePing">⚡ —</span>
+            <span class="badge-mini" id="homeNodeSpeed" style="display: none;"></span>
+            <span class="badge-mini" id="homeUdpTunBadge" style="background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3);" title="Активные и общие UDP-сессии через Wintun (Discord Voice, Telegram Calls, WebRTC)">UDP TUN: 0 (0)</span>
+            <span class="badge-mini active" id="homeTunnelBadge">ВКЛ</span>
+            <span class="badge-mini active" id="homeMasterBadge" style="background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3);">ЗАЩИТА АКТИВНА</span>
+          </div>
+        </div>
+        <div class="status-card-main">
+          <div class="card-title-row">
+            <span class="card-title">Выходной сервер и маршрутизация</span>
+            <span class="card-arrow-action">Сменить страну ▾</span>
+          </div>
+          <div class="card-main-val" id="homeActiveCountry">🌐 Автовыбор (Лучший зарубежный шлюз)</div>
+          <div class="card-sub-row">
+            <span class="card-sub-val" id="egressIpText" style="color: #00ffc8; font-size: 11px;">Проверка внешнего шлюза...</span>
+            <button type="button" class="btn-action mini" onclick="event.stopPropagation(); checkEgressIP(true)" title="Обновить внешний IP">🔄 IP</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1b. Antigravity & External Proxy Conflicts Card -->
+      <div class="smart-panel-card ag-status-card" id="agStatusCard">
+        <div class="smart-panel-head">
+          <span class="smart-panel-title">🚀 Antigravity / Gemini и конфликты</span>
+          <span class="badge-mini" id="homeAntigravityBadge">Проверка...</span>
+        </div>
+        <div class="readiness-triplet" id="readinessTriplet" role="group" aria-label="Готовность подсистем">
+          <span class="ready-pill wait" id="readyBrowserPill">🟡 Браузер</span>
+          <span class="ready-pill wait" id="readyAiPill">🟡 ИИ / Нейросети</span>
+          <span class="ready-pill wait" id="readyAgPill">🟡 Antigravity</span>
+        </div>
+        <div class="ag-status-sub" id="antigravityStatusLabel">Оценка пула узлов для Antigravity/Gemini...</div>
+        <div class="ag-autonomy-sub" id="autonomyPoolLabel">DPI-пул: 0/31 • DNS: 0 DoH / 0 SmartDNS • Tier 0: 0</div>
+
+        <div class="ag-conflict-banner clean" id="agConflictBanner" role="status" aria-live="polite">
+          <div class="ag-conflict-text" id="agConflictText">✓ Конфликтов AG Tool / NekoBox не обнаружено</div>
+          <button type="button" class="btn-action mini ag-cleanup-btn" id="btnCleanupConflicts" onclick="cleanupConflicts(true)">🧹 Очистить хвосты AG Tool / NekoBox</button>
+        </div>
+
+        <div class="ag-takeover-row">
+          <div class="ag-takeover-info">
+            <div class="ag-takeover-title" id="lblAutoTakeover">Авто-перехват конфликтов (AG Tool / NekoBox)</div>
+            <div class="ag-takeover-desc">Автоматически очищать чужой прокси и NRPT-хвосты</div>
+          </div>
+          <label class="cyber-switch">
+            <input type="checkbox" id="chkAutoTakeover" role="switch" aria-labelledby="lblAutoTakeover" onchange="toggleAutoTakeover(this.checked)">
+            <span class="cyber-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 2. Direct Soft / Exclusions Interactive Card (1-Click to Direct Apps) -->
+      <div class="status-card status-card-wide card-interactive" onclick="switchTab('tab-direct')" title="Нажмите для настройки программ для запуска без обхода">
+        <div class="status-card-top">
+          <div class="card-icon-wrap icon-green">🎮</div>
+          <span class="badge-mini" id="homeDirectBadge">0 ПРОГРАММ</span>
+        </div>
+        <div class="status-card-main">
+          <div class="card-title-row">
+            <span class="card-title">Запуск без обхода</span>
+            <span class="card-arrow-action">Настроить →</span>
+          </div>
+          <div class="card-main-val">Игры и софт в обход прокси</div>
+          <div class="card-sub-val" id="homeDirectSub">Трафик выбранных программ идёт напрямую на полной скорости</div>
+        </div>
+      </div>
+
+      <!-- 2b. Telemetry & Process Sniffer Interactive Card (1-Click to Telemetry) -->
+      <div class="status-card status-card-wide card-interactive" onclick="switchTab('tab-telemetry')" title="Нажмите для открытия онлайн-монитора процессов и самоисцеления">
+        <div class="status-card-top">
+          <div class="card-icon-wrap icon-cyan">🛡️</div>
+          <div class="card-badge-group">
+            <span class="badge-mini" id="homeAutoDetectedBadge" style="background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3);" title="Количество доменов, автоматически классифицированных Smart Auto-Detect">Авто-решено: 0</span>
+            <span class="badge-mini" id="homeTeleHealedBadge" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3);">САМОИСЦЕЛЕНИЕ: ВКЛ</span>
+          </div>
+        </div>
+        <div class="status-card-main">
+          <div class="card-title-row">
+            <span class="card-title">Монитор процессов и автолечение</span>
+            <span class="card-arrow-action">Открыть монитор →</span>
+          </div>
+          <div class="card-main-val" id="homeTeleStats">0 активных потоков • 0 сбоев</div>
+          <div class="card-sub-val" id="homeTeleSub">Автоматическое устранение блокировок ТСПУ и геоблоков без участия пользователя</div>
+        </div>
+      </div>
+
+      <!-- 3. Full-Width Calibration Button (Aligned strictly within layout bounds) -->
+      <div class="main-tool-bar main-tool-bar-full">
+        <button class="tool-btn btn-calib btn-calib-full" id="btnCalibrate" onclick="triggerCalibration()" title="Автодиагностика сетевого стека Windows, сброс зависших шлюзов и кэша DNS">
+          <span class="tool-btn-icon">⚡</span>
+          <div class="tool-btn-texts">
+            <span class="tool-btn-title">Калибровка и исправление сети</span>
+            <span class="tool-btn-desc">Автодиагностика стека Windows, сброс зависших шлюзов и кэша DNS в 1 клик</span>
+          </div>
+        </button>
+        <div class="smart-panel-msg" id="calibStatusMsg"></div>
+      </div>
+
+      <!-- 4. System Automation Controls with Cyberpunk LED Indicators -->
+      <div class="system-settings-grid">
+        <div class="system-setting-card" onclick="toggleAutoStart()">
+          <div class="setting-icon-wrap icon-cyan">🚀</div>
+          <div class="setting-info">
+            <div class="setting-title">Запуск с Windows</div>
+            <div class="setting-desc">Автостарт в трей при включении ПК</div>
+          </div>
+          <div class="led-indicator" id="ledAutoStart">
+            <span class="led-dot"></span>
+            <span class="led-text">ВЫКЛ</span>
+          </div>
+        </div>
+
+        <div class="system-setting-card" onclick="toggleAutoArm()">
+          <div class="setting-icon-wrap icon-purple">⚡</div>
+          <div class="setting-info">
+            <div class="setting-title">Автозапуск защиты</div>
+            <div class="setting-desc">Мгновенный старт при запуске</div>
+          </div>
+          <div class="led-indicator" id="ledAutoArm">
+            <span class="led-dot"></span>
+            <span class="led-text">ВЫКЛ</span>
+          </div>
+        </div>
+
+        <div class="system-setting-card" onclick="toggleTunMode()">
+          <div class="setting-icon-wrap icon-green">🌐</div>
+          <div class="setting-info">
+            <div class="setting-title">Wintun (ewwo-tun)</div>
+            <div class="setting-desc">Перехват TCP + UDP всего ПК</div>
+          </div>
+          <div class="led-indicator" id="ledTunMode">
+            <span class="led-dot"></span>
+            <span class="led-text">ВЫКЛ</span>
+          </div>
+        </div>
+
+        <div class="system-setting-card" onclick="toggleProxyBrowsers()">
+          <div class="setting-icon-wrap icon-cyan">💻</div>
+          <div class="setting-info">
+            <div class="setting-title">Браузеры (WinINet)</div>
+            <div class="setting-desc">Системный прокси-шлюз Windows</div>
+          </div>
+          <div class="led-indicator" id="ledProxyBrowsers">
+            <span class="led-dot"></span>
+            <span class="led-text">ВЫКЛ</span>
+          </div>
+        </div>
+
+        <div class="system-setting-card system-setting-wide" onclick="toggleProxyApps()">
+          <div class="setting-icon-wrap icon-purple">📦</div>
+          <div class="setting-info">
+            <div class="setting-title">Приложения и CLI (HTTP_PROXY)</div>
+            <div class="setting-desc">Переменные окружения для git, curl, npm, Python и десктоп-клиентов</div>
+          </div>
+          <div class="led-indicator" id="ledProxyApps">
+            <span class="led-dot"></span>
+            <span class="led-text">ВЫКЛ</span>
+          </div>
+        </div>
+
+        <div class="system-setting-card system-setting-wide" data-service="autodetect">
+          <div class="setting-icon-wrap icon-purple">🧠</div>
+          <div class="setting-info">
+            <div class="setting-title">Smart Auto-Detect</div>
+            <div class="setting-desc">Автоопределение Geo/Anti-Bot и закрепление чистых узлов</div>
+          </div>
+          <label class="cyber-switch" title="Включить или выключить Smart Auto-Detect">
+            <input type="checkbox" id="chkSmartAutoDetect" data-service="autodetect" onchange="toggleSmartAutoDetect(this.checked)">
+            <span class="cyber-slider"></span>
+          </label>
+        </div>
+
+        <div class="system-setting-card system-setting-wide" data-service="autosmartdns">
+          <div class="setting-icon-wrap icon-cyan">🛡️</div>
+          <div class="setting-info">
+            <div class="setting-title">Auto SmartDNS (Trusted Pool)</div>
+            <div class="setting-desc">Автоподбор быстрейшего проверенного DoH и SmartDNS</div>
+          </div>
+          <label class="cyber-switch" title="Включить или выключить Auto SmartDNS">
+            <input type="checkbox" id="chkAutoSmartDNS" data-service="autosmartdns" onchange="toggleAutoSmartDNS(this.checked)">
+            <span class="cyber-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- SmartDNS DoH & DNS Health Card -->
+      <div class="smart-panel-card" id="smartDnsCard">
+        <div class="smart-panel-head">
+          <span class="smart-panel-title">🌐 SmartDNS DoH &amp; Здоровье DNS</span>
+          <div class="smart-head-actions">
+            <span class="badge-mini" id="smartDnsStatusBadge">ВЫКЛ</span>
+            <button type="button" class="btn-action mini" id="btnProbeDns" onclick="probeDnsHealth()" title="Проверить доступность и задержку всех DoH и SmartDNS серверов">Проверить DNS</button>
+          </div>
+        </div>
+
+        <div class="dns-live-metrics" id="dnsLiveMetrics">
+          <div class="dns-metric-row">
+            <span class="dns-metric-label">Активный DoH:</span>
+            <span class="dns-metric-val" id="lblActiveDohValue">— (0 мс)</span>
+          </div>
+          <div class="dns-metric-row">
+            <span class="dns-metric-label">Активный SmartDNS:</span>
+            <span class="dns-metric-val" id="lblActiveSmartDnsValue">не требуется / выкл</span>
+          </div>
+          <div class="dns-metric-row">
+            <span class="dns-metric-label">В строю:</span>
+            <span class="dns-metric-val" id="lblDnsAliveSummary">DoH: 0 • SmartDNS: 0</span>
+          </div>
+        </div>
+
+        <div class="smart-panel-row">
+          <input type="url" id="txtSmartDnsUrl" class="cyber-input smart-input" value="" placeholder="https://dns.comss.one/dns-query (ручной SmartDNS)" autocomplete="off" onkeydown="if(event.key==='Enter') saveSmartDns()">
+          <button type="button" class="btn-primary smart-btn" id="btnSaveSmartDns" onclick="saveSmartDns()">Сохранить</button>
+          <button type="button" class="btn-secondary smart-btn-clear" id="btnClearSmartDns" onclick="clearSmartDns()">Очистить</button>
+        </div>
+        <div class="smart-panel-msg" id="smartDnsMsg"></div>
+
+        <div class="smart-panel-row dns-custom-row">
+          <input type="url" id="txtCustomDnsUrl" class="cyber-input smart-input" value="" placeholder="https://... (свой DoH / SmartDNS URL)" autocomplete="off" onkeydown="if(event.key==='Enter') addCustomDns()">
+          <select id="selCustomDnsKind" class="dns-kind-select" title="Тип DNS сервера">
+            <option value="doh">DoH</option>
+            <option value="smartdns">SmartDNS</option>
+          </select>
+          <button type="button" class="btn-primary smart-btn" id="btnAddCustomDns" onclick="addCustomDns()">+ DNS</button>
+        </div>
+        <div class="smart-panel-msg" id="customDnsMsg"></div>
+
+        <div class="dns-health-table-wrap" id="dnsHealthList">
+          <div class="dns-health-empty">Нажмите «Проверить DNS» для замера серверов...</div>
+        </div>
+      </div>
+
+      <!-- Telemetry simplified -->
+
+      <!-- 6. Developer Attribution & Voluntary Support Card -->
+      <div class="developer-credit-card">
+        <div class="dev-meta">
+          <span class="dev-badge">РАЗРАБОТЧИК</span>
+          <span class="dev-name">ewwo</span>
+        </div>
+        <a class="dev-donate-link" href="https://ewwonet.ewwo.workers.dev/donate/" target="_blank" rel="noopener noreferrer" title="Добровольно поддержать разработку EwwoNet">
+          <span>💙 Поблагодарить разработчика</span>
+          <span class="donate-arrow">↗</span>
+        </a>
+      </div>
+    </main>
+
+    <!-- ==================== TAB 2: TOP COUNTRIES ==================== -->
+    <main id="tab-countries" class="tab-pane">
+      <div class="subpage-header-bar">
+        <button class="btn-back-home" onclick="switchTab('tab-home')">
+          <span class="back-arrow-icon">←</span> Назад
+        </button>
+        <div class="subpage-title">🌍 Топ стран</div>
+      </div>
+
+      <div class="glass-card">
+        <div class="card-top">
+          <div class="card-heading">
+            <div>
+              <h3>Зарубежный туннель</h3>
+              <p>Автоматический выбор самых быстрых проверенных серверов</p>
+            </div>
+          </div>
+          <div class="top-actions">
+            <div class="switch-block">
+              <label class="cyber-switch">
+                <input type="checkbox" id="chkOverseas" onchange="toggleOverseas()">
+                <span class="cyber-slider"></span>
+              </label>
+            </div>
+            <button class="btn-action pulse-on-hover" onclick="scanNodes()" id="btnScan">
+              <span class="btn-icon">⚡</span> Сканировать
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Gateway Live Bar -->
+        <div class="gateway-live-bar">
+          <div class="live-dot-wrap"><span class="live-dot"></span></div>
+          <div class="live-info">
+            <strong id="lblActiveNode">🌐 Автовыбор (Ожидание шлюза)</strong>
+            <span class="highlight-host" id="lblActiveHost"></span>
+          </div>
+          <span class="live-latency" id="lblLatencyValue">—</span>
+        </div>
+
+        <!-- Country Priority Filter Chips -->
+        <div class="country-filter-card">
+          <div class="country-filter-title">
+            <span>⭐</span> Приоритетные страны (выбираются первыми):
+          </div>
+          <div class="country-filter-sub" style="font-size: 11px; color: var(--text-dim); margin-top: 2px; margin-bottom: 8px;">
+            Серверы из этих стран имеют наивысший приоритет. Все остальные зарубежные страны мира работают в надежном резерве.
+          </div>
+          <div class="country-filter-chips" id="countryChipsContainer">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Countries Grid (Cards) -->
+        <div class="countries-grid" id="countriesGrid">
+          <div class="loading-state">
+            <span class="spinner"></span> Загрузка списка стран и замер задержек...
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== TAB 3: ROUTING MATRIX ==================== -->
+    <main id="tab-routing" class="tab-pane">
+      <div class="subpage-header-bar">
+        <button class="btn-back-home" onclick="switchTab('tab-home')">
+          <span class="back-arrow-icon">←</span> Назад
+        </button>
+        <div class="subpage-title">🔀 Матрица маршрутизации</div>
+      </div>
+
+      <div class="glass-card">
+        <div class="card-heading">
+          <div>
+            <h3>Распределение трафика</h3>
+            <p>Управление правилами обхода по категориям приложений</p>
+          </div>
+        </div>
+
+        <div class="routing-table">
+          <!-- Row 1: Browsers -->
+          <div class="routing-row">
+            <div class="service-info">
+              <span class="service-icon">🌐</span>
+              <div>
+                <strong>Веб-браузеры (WinINet)</strong>
+                <small>Chrome, Edge, Яндекс, ZennoBrowser</small>
+              </div>
+            </div>
+            <div class="pill-group">
+              <button type="button" class="pill-btn active" id="btnRouteBrowsers" onclick="toggleProxyBrowsers()">Прокси: ВКЛ</button>
+            </div>
+          </div>
+
+          <!-- Row 2: AI Neural Apps -->
+          <div class="routing-row highlight-row">
+            <div class="service-info">
+              <span class="service-icon">🧠</span>
+              <div>
+                <strong>ИИ (Gemini, Claude, GPT)</strong>
+                <small>Google CloudCode / Antigravity</small>
+              </div>
+            </div>
+            <div class="pill-group">
+              <button type="button" class="pill-btn active-emerald" id="btnRouteAI" onclick="toggleService('ai')">Зарубежный шлюз</button>
+            </div>
+          </div>
+
+          <!-- Row 3: Telegram -->
+          <div class="routing-row">
+            <div class="service-info">
+              <span class="service-icon">✈️</span>
+              <div>
+                <strong>Telegram Desktop / Web</strong>
+                <small>Звонки и загрузка через туннель</small>
+              </div>
+            </div>
+            <div class="pill-group">
+              <button type="button" class="pill-btn active-emerald" id="btnRouteTun" onclick="toggleTunMode()">TUN: ВКЛ</button>
+            </div>
+          </div>
+
+          <!-- Row 4: WhatsApp -->
+          <div class="routing-row">
+            <div class="service-info">
+              <span class="service-icon">💬</span>
+              <div>
+                <strong>WhatsApp Web / Desktop</strong>
+                <small>Стабильная передача медиа</small>
+              </div>
+            </div>
+            <div class="pill-group">
+              <span class="pill-btn active-emerald">Зарубежный шлюз</span>
+            </div>
+          </div>
+
+          <!-- Row 5: YouTube & Video -->
+          <div class="routing-row">
+            <div class="service-info">
+              <span class="service-icon">🎬</span>
+              <div>
+                <strong>YouTube / Twitch (4K)</strong>
+                <small>TCP/TLS Desync без буферизации</small>
+              </div>
+            </div>
+            <div class="pill-group">
+              <button type="button" class="pill-btn active-cyan" id="btnRouteYouTube" onclick="toggleService('youtube')">Desync: ВКЛ</button>
+            </div>
+          </div>
+
+          <!-- Row 6: Discord -->
+          <div class="routing-row">
+            <div class="service-info">
+              <span class="service-icon">🎮</span>
+              <div>
+                <strong>Discord (Голос и стримы)</strong>
+                <small>UDP TUN + разблокировка звонков</small>
+              </div>
+            </div>
+            <div class="pill-group">
+              <button type="button" class="pill-btn active-cyan" id="btnRouteDiscord" onclick="toggleService('discord')">Desync: ВКЛ</button>
+            </div>
+          </div>
+
+          <!-- Row 7: Games & OBS -->
+          <div class="routing-row">
+            <div class="service-info">
+              <span class="service-icon">🕹️</span>
+              <div>
+                <strong>Игры и OBS Studio</strong>
+                <small>Прямое подключение без задержек</small>
+              </div>
+            </div>
+            <div class="pill-group">
+              <button type="button" class="pill-btn active-gold" onclick="switchTab('tab-direct')">Исключения →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== TAB 4: CUSTOM PROXIES & SOURCES ==================== -->
+    <main id="tab-sources" class="tab-pane">
+      <div class="subpage-header-bar">
+        <button class="btn-back-home" onclick="switchTab('tab-home')">
+          <span class="back-arrow-icon">←</span> Назад
+        </button>
+        <div class="subpage-title">⚡ Мои прокси и источники</div>
+      </div>
+
+      <div class="glass-card" style="margin-bottom: 14px;">
+        <div class="card-heading">
+          <span class="heading-icon">➕</span>
+          <div>
+            <h3>Добавить свои прокси</h3>
+            <p>VLESS (Reality/XHTTP/gRPC/HTTPUpgrade/WS), TUIC v5, AnyTLS, VMess, Hysteria2, Trojan, Shadowsocks 2022, AmneziaWG 1.5</p>
+          </div>
+        </div>
+
+        <div style="margin-top: 10px;">
+          <textarea id="txtCustomProxies" class="cyber-input" style="width: 100%; height: 80px; font-family: monospace; font-size: 11px; resize: vertical;" placeholder="vless://...&#10;tuic://...&#10;anytls://...&#10;hysteria2://...&#10;amneziawg://... (разделители: перенос строки, ; , пробел)"></textarea>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center;">
+            <button class="btn-primary" onclick="addCustomProxies()" id="btnAddProxies">
+              ⚡ Подключить
+            </button>
+            <button type="button" class="btn-action" onclick="triggerImportProxiesTxt()" id="btnImportProxiesTxt">
+              📂 Импорт .txt
+            </button>
+            <input type="file" id="fileCustomProxiesTxt" accept=".txt,text/plain" style="display: none;">
+            <span id="customProxiesMsg" style="font-size: 12px; color: var(--text-dim);"></span>
+          </div>
+        </div>
+
+        <div style="margin-top: 14px;">
+          <h4 style="font-size: 13px; color: var(--cyan); margin-bottom: 8px;">Активные прокси (<span id="customProxiesCount">0</span>)</h4>
+          <div id="customProxiesList" class="direct-apps-shelf">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card">
+        <div class="card-heading">
+          <span class="heading-icon">🌐</span>
+          <div>
+            <h3>Источники подписок (GitHub / Web)</h3>
+            <p>Ссылки на базы прокси с автообновлением каждые 3 мин</p>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px;">
+          <input type="text" id="txtNewSource" class="cyber-input" placeholder="https://raw.githack.com/.../proxies.txt">
+          <div style="display: flex; gap: 8px;">
+            <button class="btn-primary" style="flex: 1;" onclick="addSource()" id="btnAddSource">+ Добавить</button>
+            <button class="btn-action" onclick="refreshSources()">🔄 Обновить</button>
+          </div>
+        </div>
+        <div id="sourceMsg" style="font-size: 12px; color: var(--text-dim); margin-top: 6px;"></div>
+
+        <div style="margin-top: 14px;">
+          <h4 style="font-size: 13px; color: var(--cyan); margin-bottom: 8px;">Подключённые базы (<span id="sourcesCount">0</span>)</h4>
+          <div id="sourcesList" style="display: flex; flex-direction: column; gap: 6px;">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== TAB 5: DIRECT SOFT (.EXE) ==================== -->
+    <main id="tab-direct" class="tab-pane">
+      <div class="subpage-header-bar">
+        <button class="btn-back-home" onclick="switchTab('tab-home')">
+          <span class="back-arrow-icon">←</span> Назад
+        </button>
+        <div class="subpage-title">🎯 Прямой софт (.exe)</div>
+      </div>
+
+      <div class="glass-card">
+        <div class="card-heading">
+          <div>
+            <h3>Прямой трафик для программ и игр</h3>
+            <p>Выбранный софт идёт 100% напрямую мимо прокси</p>
+          </div>
+        </div>
+
+        <!-- Holographic Drop Zone -->
+        <div class="holo-dropzone" id="dropZone">
+          <div class="drop-decor-corner top-left"></div>
+          <div class="drop-decor-corner top-right"></div>
+          <div class="drop-decor-corner bottom-left"></div>
+          <div class="drop-decor-corner bottom-right"></div>
+          
+          <div class="drop-icon">📦</div>
+          <div class="drop-text" id="dropZoneText">
+            Перетащите сюда <strong>.exe</strong> файл или введите имя процесса (например, <code>discord.exe</code>).<br>
+            <span style="font-size: 11px; color: var(--text-muted);">Совет: в браузере выбор ярлыка .lnk передаёт только имя без пути — при необходимости вставьте полный путь к .exe или .lnk вручную.</span>
+          </div>
+          
+          <div class="drop-actions-row">
+            <input type="file" id="filePicker" accept=".exe,.lnk" style="display: none;" onchange="handleFilePicked(event)">
+            <button class="btn-action mini" type="button" onclick="document.getElementById('filePicker').click()">
+              📁 Выбрать .exe
+            </button>
+          </div>
+
+          <div class="drop-input-row" style="margin-top: 8px;">
+            <input type="text" id="txtExePath" class="cyber-input" placeholder="Имя процесса (discord.exe) или полный путь C:\...\app.exe" onkeydown="if(event.key==='Enter') addDirectApp()">
+            <button class="btn-primary btn-add-app" type="button" onclick="addDirectApp()">+ Добавить</button>
+          </div>
+
+          <div id="directAppStatusMsg" class="direct-status-msg" style="display: none;"></div>
+        </div>
+
+        <div class="direct-apps-shelf" id="directAppsList" style="margin-top: 12px;">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== TAB 6: LIVE LOG CONSOLE ==================== -->
+    <main id="tab-logs" class="tab-pane">
+      <div class="subpage-header-bar">
+        <button class="btn-back-home" onclick="switchTab('tab-home')">
+          <span class="back-arrow-icon">←</span> Назад
+        </button>
+        <div class="subpage-title">📜 Журнал событий ядра</div>
+      </div>
+
+      <div class="glass-card">
+        <div class="card-top">
+          <div class="card-heading">
+            <div>
+              <h3>Журнал событий</h3>
+              <p>Живой протокол сетевых соединений и шлюзов</p>
+            </div>
+          </div>
+          <div class="log-controls">
+            <label class="log-autoscroll">
+              <input type="checkbox" id="chkAutoScroll" checked> Авто
+            </label>
+            <button class="btn-action mini" onclick="clearLogs()">Очистить</button>
+          </div>
+        </div>
+
+        <div class="log-viewport" id="logViewport">
+          <div class="log-line system">Загрузка журнала событий...</div>
+        </div>
+      </div>
+    </main>
+
+        <!-- ==================== TAB 7: HELP & INTERACTIVE KNOWLEDGE BASE ==================== -->
+    <main id="tab-help" class="tab-pane">
+      <div class="subpage-header-bar">
+        <button class="btn-back-home" onclick="switchTab('tab-home')">
+          <span class="back-arrow-icon">←</span> Назад в меню
+        </button>
+        <div class="subpage-title">❓ База знаний и руководство</div>
+      </div>
+
+      <div class="glass-card help-intro-card">
+        <div class="card-heading">
+          <span class="heading-icon">📘</span>
+          <div>
+            <h3>Интерактивный справочник EwwoNet</h3>
+            <p>Нажмите на любой раздел, чтобы раскрыть подробную инструкцию по работе с программой</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="help-accordion">
+        <!-- 1. Главный переключатель -->
+        <div class="accordion-item" onclick="toggleAccordion(this)">
+          <div class="accordion-header">
+            <div class="accordion-title-wrap">
+              <span class="accordion-icon icon-cyan">🔘</span>
+              <span class="accordion-title">Квантовый реактор — Главная кнопка защиты</span>
+            </div>
+            <span class="accordion-chevron">▼</span>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-content">
+              <p><strong>Квантовый реактор</strong> — это главный переключатель программы, активирующий или полностью останавливающий сетевое ускорение и туннелирование трафика.</p>
+              <ul>
+                <li><span class="highlight">АКТИВНО : РАБОТАЕТ</span> — весь сетевой стек защищен, включен обход ограничений для YouTube, ИИ-сервисов и мессенджеров.</li>
+                <li><span class="highlight">ГОТОВ К РАБОТЕ</span> — система остановлена. Сетевые пакеты идут напрямую через интернет-провайдера без каких-либо изменений.</li>
+              </ul>
+              <p>EwwoNet использует виртуальный сетевой интерфейс <strong>Wintun (ewwo-tun)</strong> с пользовательским сетевым стеком (TCP + полный <strong>UDP TUN</strong> для Discord Voice, Telegram Calls, WebRTC и proxy UDP relay) и движком <strong>Zero-Lag Desync</strong> (YouTube QUIC маршрутизируется через TCP TLS). Адаптер <code>ewwo-tun</code> аккуратно очищается без вмешательства в сторонние VPN-адаптеры.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Туннель и страны -->
+        <div class="accordion-item" onclick="toggleAccordion(this)">
+          <div class="accordion-header">
+            <div class="accordion-title-wrap">
+              <span class="accordion-icon icon-cyan">🌍</span>
+              <span class="accordion-title">Зарубежный туннель и маршрутизация стран</span>
+            </div>
+            <span class="accordion-chevron">▼</span>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-content">
+              <p>EwwoNet непрерывно тестирует глобальный пул серверов. Приоритет отдаётся странам <strong>Германия, Нидерланды, Франция, Швеция, США, Великобритания, Австрия, Польша, Япония, Финляндия</strong>, а все остальные страны мира (кроме стран чёрного списка: <strong>Россия, Беларусь, Китай, Иран, КНДР</strong>) остаются доступным резервом без жёстких белых списков.</p>
+              <ul>
+                <li><strong>Режим «AUTO» (Рекомендуется):</strong> Ядро автоматически замеряет пинг и направляет трафик через самый быстрый и стабильный приоритетный или резервный шлюз, мгновенно переключаясь при сбоях.</li>
+                <li><strong>Ручной выбор страны:</strong> Во вкладке «Страны» вы можете кликнуть по конкретному государству (например, 🇩🇪 Германия или 🇫🇮 Финляндия), чтобы зафиксировать выход именно через него.</li>
+                <li>Используются протоколы <strong>VLESS Reality / XHTTP / gRPC / HTTPUpgrade</strong>, <strong>Hysteria 2</strong>, <strong>TUIC v5</strong>, <strong>AnyTLS</strong>, <strong>Shadowsocks 2022</strong>, <strong>AmneziaWG 1.5</strong>, <strong>VMess AEAD</strong> и <strong>Trojan</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Выходной IP и 2ip.io -->
+        <div class="accordion-item" onclick="toggleAccordion(this)">
+          <div class="accordion-header">
+            <div class="accordion-title-wrap">
+              <span class="accordion-icon icon-purple">🌐</span>
+              <span class="accordion-title">Выходной IP и проверка подмены адреса (2ip.io)</span>
+            </div>
+            <span class="accordion-chevron">▼</span>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-content">
+              <p>В карточке <strong>«Текущий выход в мир через прокси»</strong> отображается фактический IP-адрес и флаг страны, которые видят веб-сайты при вашем посещении.</p>
+              <ul>
+                <li><strong>Кнопка «2IP ↗»:</strong> Открывает независимый сервис проверки в браузере, чтобы вы могли лично убедиться в смене вашего внешнего адреса.</li>
+                <li><strong>Кнопка «🔄»:</strong> Выполняет принудительный опрос текущего шлюза и моментально обновляет плашку в окне программы при смене сервера.</li>
+                <li>Ваш настоящий IP-адрес интернет-провайдера надежно скрыт от посещаемых зарубежных ресурсов.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Браузерный прокси и переменные окружения -->
+        <div class="accordion-item" onclick="toggleAccordion(this)">
+          <div class="accordion-header">
+            <div class="accordion-title-wrap">
+              <span class="accordion-icon icon-cyan">💻</span>
+              <span class="accordion-title">Браузеры (WinINet) и Переменные приложений (HTTP_PROXY)</span>
+            </div>
+            <span class="accordion-chevron">▼</span>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-content">
+              <p>Для полной защиты системы предусмотрено два раздельных уровня перехвата:</p>
+              <ul>
+                <li><strong>Проксировать браузеры (WinINet):</strong> Подключает системный шлюз Windows (порт 9090). Защищает все веб-браузеры (Chrome, Edge, Яндекс Браузер, ZennoBrowser, Opera), магазины и системные клиенты.</li>
+                <li><strong>Проксировать приложения (HTTP_PROXY):</strong> Прописывает переменные среды в реестре Windows. Это необходимо для консольных утилит (CLI, curl, git, npm, pip), средств разработки и программ, работающих через терминал.</li>
+              </ul>
+              <p>Оба тумблера по умолчанию включены и обеспечивают бесшовную защиту всех программ в системе.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Ускорение YouTube 4K -->
+        <div class="accordion-item" onclick="toggleAccordion(this)">
+          <div class="accordion-header">
+            <div class="accordion-title-wrap">
+              <span class="accordion-icon icon-red">🎬</span>
+              <span class="accordion-title">Ускорение YouTube в 4K Ultra HD (Технология ByeDPI)</span>
+            </div>
+            <span class="accordion-chevron">▼</span>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-content">
+              <p>Замедление YouTube обходится без направления тяжелого видеопотока через зарубежные VPN-серверы!</p>
+              <ul>
+                <li>EwwoNet использует аппаратную десинхронизацию TCP-пакетов (алгоритм <strong>split-fake-oob</strong>).</li>
+                <li>Заголовки запросов разделяются на микрофрагменты, обходя системы фильтрации провайдера (ТСПУ).</li>
+                <li><strong>Результат:</strong> Видеоролики загружаются напрямую от серверов Google на максимальной скорости вашего тарифа в разрешении 4K Ultra HD 60 FPS без задержек и буферизации.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. ИИ-сервисы и нейросети -->
+        <div class="accordion-item" onclick="toggleAccordion(this)">
+          <div class="accordion-header">
+            <div class="accordion-title-wrap">
+              <span class="accordion-icon icon-purple">🧠</span>
+              <span class="accordion-title">Доступ к ИИ-сервисам и нейросетям без ограничений</span>
+            </div>
+            <span class="accordion-chevron">▼</span>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-content">
+              <p>Встроенный интеллектуальный маршрутизатор <strong>AI Smart Route</strong> автоматически распознает запросы к зарубежным нейросетям и сервисам и направляет их через европейские ноды:</p>
+              <ul>
+                <li><strong>Google AI:</strong> Google Gemini, Google Flow, Antigravity IDE, Cloud Code.</li>
+                <li><strong>Нейросети:</strong> Anthropic Claude, OpenAI ChatGPT, Perplexity, Midjourney.</li>
+                <li><strong>Платформы:</strong> Canva, Notion, Spotify, Figma, Telegram, зарубежные форумы.</li>
+              </ul>
+              <p>Все сервисы открываются автоматически без необходимости ручной настройки списков.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Исключения и прямой софт -->
+        <div class="accordion-item" onclick="toggleAccordion(this)">
+          <div class="accordion-header">
+            <div class="accordion-title-wrap">
+              <span class="accordion-icon icon-green">🎮</span>
+              <span class="accordion-title">Исключения для игр и программ (Прямой трафик Zero-Lag)</span>
+            </div>
+            <span class="accordion-chevron">▼</span>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-content">
+              <p>В соревновательных онлайн-играх любой прокси может увеличить пинг. Раздел <strong>«Софт»</strong> позволяет пустить нужные программы напрямую через вашего провайдера:</p>
+              <ul>
+                <li><strong>Как добавить:</strong> Откройте вкладку «Софт» внизу экрана и перетащите ярлык игры или <code>.exe</code>-файл в голографическую зону (либо выберите файл через проводник).</li>
+                <li><strong>Поддерживается:</strong> Любые игры (CS2, Dota 2, Valorant, PUBG, War Thunder, Мир Танков), торрент-клиенты, локальные службы.</li>
+                <li><strong>Результат:</strong> Игры получают родной провайдерский пинг без промежуточных серверов, а браузеры продолжают работать под защитой.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Калибровка сети -->
+        <div class="accordion-item" onclick="toggleAccordion(this)">
+          <div class="accordion-header">
+            <div class="accordion-title-wrap">
+              <span class="accordion-icon icon-gold">⚡</span>
+              <span class="accordion-title">Калибровка и аварийное восстановление сети</span>
+            </div>
+            <span class="accordion-chevron">▼</span>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-content">
+              <p>Кнопка <strong>«Калибровка сети»</strong> — это встроенный инструмент аварийного восстановления (Rollback / Self-Healing):</p>
+              <ul>
+                <li><strong>Когда использовать:</strong> Если пропал интернет после внезапного выключения ПК, сменился провайдер/роутер или завис системный кэш DNS.</li>
+                <li><strong>Что происходит при нажатии:</strong> Программа аккуратно останавливает свои службы, сбрасывает зависшие прокси-настройки WinINet, удаляет временные переменные среды, сбрасывает кэш DNS Windows (<code>Clear-DnsClientCache</code>) и проверяет прямое соединение с интернетом.</li>
+                <li>Функция на 100% безопасна и гарантированно возвращает параметры сети Windows в чистое заводское состояние.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. Свои прокси и подписки -->
+        <div class="accordion-item" onclick="toggleAccordion(this)">
+          <div class="accordion-header">
+            <div class="accordion-title-wrap">
+              <span class="accordion-icon icon-cyan">➕</span>
+              <span class="accordion-title">Свои прокси и базы онлайн-подписок</span>
+            </div>
+            <span class="accordion-chevron">▼</span>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-content">
+              <p>Вкладка <strong>«Прокси»</strong> позволяет расширять возможности программы собственными серверами:</p>
+              <ul>
+                <li><strong>Добавление узлов:</strong> Вставьте конфигурационные ссылки форматов <code>vless://</code>, <code>tuic://</code>, <code>anytls://</code>, <code>hysteria2://</code>, <code>amneziawg://</code>, <code>vmess://</code> или <code>ss://</code> в текстовое поле и нажмите «⚡ Подключить».</li>
+                <li><strong>Автообновление подписок:</strong> Программа каждые 3 минуты автоматически запрашивает свежие списки серверов с GitHub, отсеивая медленные ноды и подключая самые быстрые.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10. Трей и автозапуск -->
+        <div class="accordion-item" onclick="toggleAccordion(this)">
+          <div class="accordion-header">
+            <div class="accordion-title-wrap">
+              <span class="accordion-icon icon-cyan">🚀</span>
+              <span class="accordion-title">Автозапуск с Windows и управление из трея</span>
+            </div>
+            <span class="accordion-chevron">▼</span>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-content">
+              <p>EwwoNet рассчитан на полностью автономную работу в фоновом режиме:</p>
+              <ul>
+                <li><strong>Запуск с Windows:</strong> Программа тихо стартует вместе с системой и сворачивается в область уведомлений (трей) около часов.</li>
+                <li><strong>Автозапуск защиты:</strong> При старте ПК защита сразу активна — вам не требуется каждый раз открывать окно приложения.</li>
+                <li><strong>Меню трея (правый клик по значку):</strong> Позволяет быстро включить/отключить защиту, открыть панель, запустить калибровку или выйти из программы.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 11. Smart Auto-Detect и SmartDNS -->
+        <div class="accordion-item" onclick="toggleAccordion(this)">
+          <div class="accordion-header">
+            <div class="accordion-title-wrap">
+              <span class="accordion-icon icon-purple">🧠</span>
+              <span class="accordion-title">Smart Auto-Detect и SmartDNS (DoH)</span>
+            </div>
+            <span class="accordion-chevron">▼</span>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-content">
+              <p><strong>Smart Auto-Detect &amp; Auto SmartDNS</strong> автоматически выявляют геоблоки (HTTP 403/451) и антибот-фильтры, подбирая оптимальный канал и быстрейший DoH/SmartDNS сервер из доверенного пула:</p>
+              <ul>
+                <li><strong>Лесенка скорости:</strong> <code>Direct → Desync → SmartDNS (ручной или Auto SmartDNS) → Зарубежный шлюз (чистый узел)</code>.</li>
+                <li><strong>Мониторинг DoH &amp; SmartDNS:</strong> встроенный пул доверенных серверов (Cloudflare, Google, Quad9, AdGuard, Comss, ControlD) с реальной проверкой <code>POST /api/dns/probe</code> и сортировкой по задержке (<code>GET /api/dns/health</code>).</li>
+                <li><strong>Закрепление чистого узла (sticky_node_id):</strong> Найденный узел без геоблока сохраняется в базе знаний, и повторные запросы идут сразу через него.</li>
+                <li><strong>Проверить домен:</strong> Во вкладке «Защита» можно вручную проверить любой домен через <code>/api/autodetect/probe</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== TAB 8: TELEMETRY & AUTO-HEALER ==================== -->
+    <main id="tab-telemetry" class="tab-pane">
+      <div class="subpage-header-bar">
+        <button class="btn-back-home" onclick="switchTab('tab-home')">
+          <span class="back-arrow-icon">←</span> Назад в меню
+        </button>
+        <div class="subpage-title">🛡️ Монитор процессов и Автолечение</div>
+      </div>
+
+      <div class="telemetry-stats-row">
+        <div class="telemetry-stat-card">
+          <div class="telemetry-stat-val" id="tele-total-conns">0</div>
+          <div class="telemetry-stat-label">Соединений</div>
+        </div>
+        <div class="telemetry-stat-card">
+          <div class="telemetry-stat-val" id="tele-active-streams" style="color: #10b981;">0</div>
+          <div class="telemetry-stat-label">В сети (Active)</div>
+        </div>
+        <div class="telemetry-stat-card">
+          <div class="telemetry-stat-val" id="tele-autohealed" style="color: #38bdf8;">0</div>
+          <div class="telemetry-stat-label">Самоисцелено</div>
+        </div>
+        <div class="telemetry-stat-card">
+          <div class="telemetry-stat-val" id="tele-anomalies" style="color: #f43f5e;">0</div>
+          <div class="telemetry-stat-label">Аномалий DPI</div>
+        </div>
+        <div class="telemetry-stat-card telemetry-stat-wide">
+          <div class="telemetry-stat-label" style="margin-top: 0;">UDP TUN (Discord Voice / Telegram Calls / WebRTC)</div>
+          <div class="telemetry-stat-val" id="tele-udp-tun" style="font-size: 14px; color: #38bdf8;">0 (0)</div>
+        </div>
+        <div class="telemetry-stat-card telemetry-stat-wide">
+          <div class="telemetry-stat-label" style="margin-top: 0;">Smart Auto-Detect</div>
+          <div class="telemetry-stat-val" id="tele-auto-detected" style="font-size: 14px; color: #c084fc;">Авто-решено: 0</div>
+        </div>
+      </div>
+
+      <!-- Smart Auto-Detect Domain Probe (Diagnostics) -->
+      <div class="smart-panel-card" id="autoDetectProbeCard" style="margin-bottom: 10px;">
+        <div class="smart-panel-head">
+          <span class="smart-panel-title">🔍 Проверить домен (Auto-Detect)</span>
+          <span class="badge-mini" id="probeStatusBadge">ГОТОВ</span>
+        </div>
+        <div class="smart-panel-row">
+          <input type="text" id="txtProbeDomain" class="cyber-input smart-input" placeholder="например: gemini.google.com" autocomplete="off" onkeydown="if(event.key==='Enter') probeDomainAutoDetect()">
+          <button type="button" class="btn-primary smart-btn" id="btnProbeDomain" onclick="probeDomainAutoDetect()">Проверить</button>
+        </div>
+        <div id="probeResultBox" class="probe-result-box" style="display: none;"></div>
+      </div>
+
+      <div class="telemetry-filter-bar">
+        <input type="text" id="tele-filter-proc" placeholder="Процесс (напр. chrome)" oninput="filterTelemetry()" style="width: 140px;">
+        <input type="text" id="tele-filter-host" placeholder="Хост (напр. youtube)" oninput="filterTelemetry()" style="flex: 1; min-width: 130px;">
+        <select id="tele-filter-type" onchange="filterTelemetry()">
+          <option value="">Все статусы</option>
+          <option value="DIRECT">Прямой канал (DIRECT)</option>
+          <option value="DESYNC">Desync (YouTube / Discord)</option>
+          <option value="OVERSEAS">Зарубежный шлюз (OVERSEAS)</option>
+          <option value="AUTO_HEAL">Самоисцеление (AUTO_HEAL)</option>
+          <option value="OVERSEAS_FALLBACK">Переход в туннель (FALLBACK)</option>
+          <option value="FAIL">Сбои / Ошибки (FAIL)</option>
+        </select>
+        <button class="btn-secondary" onclick="resetTelemetryFilter()" style="padding: 4px 8px; font-size: 11px;">Сброс</button>
+      </div>
+
+      <div class="telemetry-table-container" id="telemetry-event-list">
+        <div style="padding: 20px; text-align: center; color: #64748b;">Ожидание сетевой активности процессов...</div>
+      </div>
+    </main>
+
+    <!-- Compact Ergonomic Bottom Navigation Dock (Fixed) -->
+    <nav class="cyber-bottom-nav">
+      <button class="nav-tab active" data-tab="tab-home" onclick="switchTab('tab-home')">
+        <span class="tab-icon">🌐</span>
+        <span class="tab-label">Главная</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-routing" onclick="switchTab('tab-routing')" title="Матрица маршрутизации">
+        <span class="tab-icon">🔀</span>
+        <span class="tab-label">Маршруты</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-telemetry" onclick="switchTab('tab-telemetry')" title="Монитор процессов и автолечение">
+        <span class="tab-icon">🛡️</span>
+        <span class="tab-label">Защита</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-direct" onclick="switchTab('tab-direct')">
+        <span class="tab-icon">🎯</span>
+        <span class="tab-label">Софт</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-sources" onclick="switchTab('tab-sources')">
+        <span class="tab-icon">⚡</span>
+        <span class="tab-label">Прокси</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-logs" onclick="switchTab('tab-logs')">
+        <span class="tab-icon">📜</span>
+        <span class="tab-label">Лог</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-help" onclick="switchTab('tab-help')" title="Справка и руководство">
+        <span class="tab-icon">❓</span>
+        <span class="tab-label">Помощь</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="app.js?v=2.10.265"></script>
+</body>
+</html>

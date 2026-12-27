@@ -1,0 +1,102 @@
+[
+  {
+    "url": "https://1.1.1.1/dns-query",
+    "name": "Cloudflare 1.1.1.1",
+    "kind": "doh"
+  },
+  {
+    "url": "https://1.0.0.1/dns-query",
+    "name": "Cloudflare 1.0.0.1",
+    "kind": "doh"
+  },
+  {
+    "url": "https://cloudflare-dns.com/dns-query",
+    "name": "Cloudflare DoH",
+    "kind": "doh"
+  },
+  {
+    "url": "https://dns.cloudflare.com/dns-query",
+    "name": "Cloudflare DNS",
+    "kind": "doh"
+  },
+  {
+    "url": "https://8.8.8.8/dns-query",
+    "name": "Google 8.8.8.8",
+    "kind": "doh"
+  },
+  {
+    "url": "https://8.8.4.4/dns-query",
+    "name": "Google 8.8.4.4",
+    "kind": "doh"
+  },
+  {
+    "url": "https://dns.google/dns-query",
+    "name": "Google DoH",
+    "kind": "doh"
+  },
+  {
+    "url": "https://9.9.9.10/dns-query",
+    "name": "Quad9 Unfiltered",
+    "kind": "doh"
+  },
+  {
+    "url": "https://149.112.112.10/dns-query",
+    "name": "Quad9 Unfiltered Secondary",
+    "kind": "doh"
+  },
+  {
+    "url": "https://dns10.quad9.net/dns-query",
+    "name": "Quad9 Unfiltered DoH",
+    "kind": "doh"
+  },
+  {
+    "url": "https://94.140.14.140/dns-query",
+    "name": "AdGuard Unfiltered",
+    "kind": "doh"
+  },
+  {
+    "url": "https://94.140.14.141/dns-query",
+    "name": "AdGuard Unfiltered Secondary",
+    "kind": "doh"
+  },
+  {
+    "url": "https://unfiltered.adguard-dns.com/dns-query",
+    "name": "AdGuard Unfiltered DoH",
+    "kind": "doh"
+  },
+  {
+    "url": "https://freedns.controld.com/p0",
+    "name": "ControlD Free",
+    "kind": "doh"
+  },
+  {
+    "url": "https://freedns.controld.com/uncensored",
+    "name": "ControlD Uncensored",
+    "kind": "doh"
+  },
+  {
+    "url": "https://doh.dns.sb/dns-query",
+    "name": "DNS.SB",
+    "kind": "doh"
+  },
+  {
+    "url": "https://dns.mullvad.net/dns-query",
+    "name": "Mullvad Unfiltered",
+    "kind": "doh"
+  },
+  {
+    "url": "https://unfiltered.joindns4.eu/dns-query",
+    "name": "DNS4EU Unfiltered",
+    "kind": "doh"
+  },
+  {
+    "url": "https://dns.aquilenet.fr/dns-query",
+    "name": "Aquilenet Unfiltered",
+    "kind": "doh"
+  },
+  {
+    "url": "https://dns.aa.net.uk/dns-query",
+    "name": "AAISP Unfiltered",
+    "kind": "doh"
+  }
+]

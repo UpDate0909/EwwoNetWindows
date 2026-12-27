@@ -1,0 +1,1199 @@
+[
+  {
+    "url": "https://cdn.jsdelivr.net/gh/Edsel-Rahimi/Ariston@data/silver.txt",
+    "last_success": "2026-12-02T23:41:13.0503901+03:00",
+    "success_count": 3,
+    "fail_count": 0,
+    "node_count": 2,
+    "e2e_count": 2,
+    "avg_ping_ms": 681,
+    "max_speed_mbps": 48.201941613682656,
+    "countries": [
+      "NL"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/igareck/vpn-configs-for-russia@main/BLACK_VLESS_RUS.txt",
+    "last_success": "2026-12-02T23:41:13.0503901+03:00",
+    "success_count": 3,
+    "fail_count": 0,
+    "node_count": 1,
+    "e2e_count": 1,
+    "avg_ping_ms": 1205,
+    "max_speed_mbps": 28.160804397977188,
+    "countries": [
+      "NL"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/protocols/vless.txt",
+    "last_success": "2026-12-02T23:41:13.0503901+03:00",
+    "success_count": 4,
+    "fail_count": 0,
+    "node_count": 1,
+    "e2e_count": 1,
+    "avg_ping_ms": 1408,
+    "max_speed_mbps": 7.534031812361959,
+    "countries": [
+      "SG"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/barry-far/V2ray-config@main/Splitted-By-Protocol/vmess.txt",
+    "last_success": "2026-12-02T23:41:13.0503901+03:00",
+    "success_count": 3,
+    "fail_count": 0,
+    "node_count": 3,
+    "e2e_count": 3,
+    "avg_ping_ms": 1378,
+    "max_speed_mbps": 7.017159593091126,
+    "countries": [
+      "SG"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/protocols/hysteria2.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 3,
+    "fail_count": 1,
+    "node_count": 183,
+    "e2e_count": 3,
+    "avg_ping_ms": 1383,
+    "max_speed_mbps": 5.532257523090786,
+    "countries": [
+      "CA",
+      "DE",
+      "EE",
+      "FI",
+      "FR",
+      "HK",
+      "JP",
+      "KR",
+      "KZ",
+      "NL",
+      "PL",
+      "RO",
+      "SE",
+      "SG",
+      "TH",
+      "TW",
+      "US"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/protocols/hysteria2_base64.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 3,
+    "fail_count": 1,
+    "node_count": 183,
+    "e2e_count": 3,
+    "avg_ping_ms": 1362,
+    "max_speed_mbps": 3.328009617996546,
+    "countries": [
+      "AE",
+      "DE",
+      "EE",
+      "FI",
+      "FR",
+      "HK",
+      "JP",
+      "KR",
+      "KZ",
+      "NL",
+      "PL",
+      "SE",
+      "SG",
+      "TH",
+      "TW",
+      "US"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/igareck/vpn-configs-for-russia@main/BLACK_SS_WEAK_DPI_RUS.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 168,
+    "e2e_count": 2,
+    "avg_ping_ms": 700,
+    "countries": [
+      "AT",
+      "BL",
+      "CA",
+      "CH",
+      "CL",
+      "CO",
+      "DE",
+      "ES",
+      "FR",
+      "HK",
+      "IN",
+      "IT",
+      "JP",
+      "KR",
+      "LT",
+      "LV",
+      "MY",
+      "NL",
+      "PH",
+      "PL",
+      "SE",
+      "SG",
+      "TR",
+      "US"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/sakha1370/OpenRay@main/output/all_valid_proxies.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 181,
+    "e2e_count": 1,
+    "avg_ping_ms": 949,
+    "countries": [
+      "AE",
+      "BG",
+      "BR",
+      "CA",
+      "CL",
+      "CY",
+      "DE",
+      "EE",
+      "ES",
+      "FR",
+      "GB",
+      "HK",
+      "IN",
+      "JP",
+      "KR",
+      "KZ",
+      "LT",
+      "MD",
+      "MX",
+      "NG",
+      "NL",
+      "NO",
+      "PL",
+      "SC",
+      "SE",
+      "SG",
+      "TR",
+      "TW",
+      "US"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/mahdibland/ShadowsocksAggregator@master/Eternity.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 180,
+    "e2e_count": 1,
+    "avg_ping_ms": 994,
+    "countries": [
+      "AE",
+      "AT",
+      "CA",
+      "CH",
+      "DE",
+      "ES",
+      "FR",
+      "GB",
+      "HK",
+      "IN",
+      "IT",
+      "JP",
+      "KR",
+      "MO",
+      "NL",
+      "SE",
+      "SG",
+      "UA",
+      "US",
+      "ZA"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/Edsel-Rahimi/Ariston@data/validated.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 3,
+    "fail_count": 1,
+    "node_count": 181,
+    "e2e_count": 1,
+    "avg_ping_ms": 390,
+    "countries": [
+      "CH",
+      "LV"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/iboxz/free-v2ray-collector@main/main/vless.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 185,
+    "countries": [
+      "AD",
+      "AE",
+      "AL",
+      "AM",
+      "CA",
+      "CH",
+      "CO",
+      "CV",
+      "CZ",
+      "DE",
+      "DK",
+      "EE",
+      "ER",
+      "ES",
+      "FI",
+      "FR",
+      "GB",
+      "HK",
+      "IE",
+      "IT",
+      "JP",
+      "KZ",
+      "LV",
+      "MT",
+      "NL",
+      "PL",
+      "SC",
+      "SE",
+      "SG",
+      "TR",
+      "US",
+      "VI",
+      "VN"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/MatinGhanbari/v2ray-configs@main/subscriptions/v2ray/all_sub.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 180,
+    "countries": [
+      "AE",
+      "AT",
+      "AU",
+      "BE",
+      "BG",
+      "CA",
+      "CF",
+      "CZ",
+      "DE",
+      "DK",
+      "DO",
+      "ES",
+      "FI",
+      "FR",
+      "GB",
+      "HK",
+      "IE",
+      "IN",
+      "IT",
+      "JP",
+      "KR",
+      "KZ",
+      "LV",
+      "NL",
+      "SE",
+      "SG",
+      "TR",
+      "TW",
+      "US"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/protocols/vless_base64.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 180,
+    "countries": [
+      "AF",
+      "AT",
+      "AU",
+      "BG",
+      "CA",
+      "CH",
+      "DE",
+      "DK",
+      "EE",
+      "ES",
+      "FI",
+      "FR",
+      "GB",
+      "HK",
+      "IN",
+      "JP",
+      "KZ",
+      "LU",
+      "NE",
+      "NL",
+      "PL",
+      "RO",
+      "SE",
+      "SG",
+      "TR",
+      "US",
+      "VI"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/verified_configs.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 180,
+    "countries": [
+      "AT",
+      "BL",
+      "BM",
+      "CA",
+      "CH",
+      "CZ",
+      "DE",
+      "EE",
+      "ES",
+      "EU",
+      "FI",
+      "FR",
+      "GB",
+      "GE",
+      "HK",
+      "IN",
+      "IT",
+      "JP",
+      "KR",
+      "LK",
+      "ME",
+      "NL",
+      "PL",
+      "SE",
+      "SG",
+      "TR",
+      "US"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/protocols/shadowsocks_base64.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 3,
+    "fail_count": 1,
+    "node_count": 180,
+    "countries": [
+      "AT",
+      "BG",
+      "CA",
+      "CH",
+      "DE",
+      "EG",
+      "ES",
+      "FI",
+      "FR",
+      "GB",
+      "HK",
+      "IE",
+      "IN",
+      "JP",
+      "KR",
+      "LT",
+      "LV",
+      "NL",
+      "PL",
+      "SE",
+      "SG",
+      "TR",
+      "US"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/protocols/shadowsocks.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 3,
+    "fail_count": 1,
+    "node_count": 180,
+    "countries": [
+      "AT",
+      "BG",
+      "CA",
+      "CH",
+      "DE",
+      "EG",
+      "ES",
+      "FI",
+      "FR",
+      "GB",
+      "HK",
+      "IE",
+      "IN",
+      "JP",
+      "KR",
+      "LT",
+      "LV",
+      "NL",
+      "PL",
+      "SE",
+      "SG",
+      "TR",
+      "US"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/igareck/vpn-configs-for-russia@main/BLACK_SS%2BAll_RUS.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 180,
+    "countries": [
+      "AT",
+      "AU",
+      "BE",
+      "BG",
+      "BL",
+      "BR",
+      "CA",
+      "DE",
+      "DK",
+      "EE",
+      "FI",
+      "FR",
+      "HK",
+      "IN",
+      "IT",
+      "JP",
+      "KR",
+      "KZ",
+      "NL",
+      "RO",
+      "SG",
+      "TW",
+      "US"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/peasoft/NoMoreWalls@master/list_raw.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 180,
+    "countries": [
+      "AE",
+      "AL",
+      "AT",
+      "CA",
+      "CH",
+      "DE",
+      "EE",
+      "FI",
+      "FR",
+      "GB",
+      "HK",
+      "IL",
+      "IN",
+      "IT",
+      "JP",
+      "KR",
+      "NL",
+      "SA",
+      "SE",
+      "SG",
+      "US",
+      "VN"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/protocols/trojan_base64.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 3,
+    "fail_count": 1,
+    "node_count": 180,
+    "countries": [
+      "BR",
+      "CA",
+      "CH",
+      "CL",
+      "CR",
+      "DE",
+      "ES",
+      "FI",
+      "GB",
+      "HK",
+      "HU",
+      "KR",
+      "MO",
+      "MY",
+      "NL",
+      "SE",
+      "SG",
+      "TH",
+      "TR",
+      "US",
+      "ZA"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/protocols/trojan.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 3,
+    "fail_count": 1,
+    "node_count": 180,
+    "countries": [
+      "BR",
+      "CA",
+      "CH",
+      "CL",
+      "CR",
+      "DE",
+      "ES",
+      "FI",
+      "GB",
+      "HK",
+      "HU",
+      "KR",
+      "MO",
+      "MY",
+      "NL",
+      "SE",
+      "SG",
+      "TH",
+      "TR",
+      "US",
+      "ZA"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/barry-far/V2ray-config@main/Splitted-By-Protocol/ss.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 180,
+    "countries": [
+      "AL",
+      "AM",
+      "AT",
+      "CA",
+      "CH",
+      "DE",
+      "EE",
+      "FI",
+      "GB",
+      "IN",
+      "IT",
+      "JP",
+      "ME",
+      "NL",
+      "NO",
+      "PL",
+      "RO",
+      "SA",
+      "TR",
+      "UM",
+      "US"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/V2RayRoot/V2RayConfig@main/Config/vless.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 180,
+    "countries": [
+      "AT",
+      "CA",
+      "CH",
+      "DE",
+      "EE",
+      "FI",
+      "FR",
+      "GB",
+      "HK",
+      "IN",
+      "IT",
+      "JP",
+      "KR",
+      "LU",
+      "LV",
+      "ME",
+      "NL",
+      "PL",
+      "SE",
+      "SG",
+      "US"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/mahdibland/ShadowsocksAggregator@master/sub/sub_merge.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 180,
+    "countries": [
+      "AE",
+      "AT",
+      "CA",
+      "CH",
+      "DE",
+      "ES",
+      "FR",
+      "GB",
+      "HK",
+      "IN",
+      "IT",
+      "JP",
+      "KR",
+      "MO",
+      "NL",
+      "SE",
+      "SG",
+      "UA",
+      "US",
+      "ZA"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/barry-far/V2ray-config@main/All_Configs_Sub.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 1,
+    "fail_count": 1,
+    "node_count": 180,
+    "countries": [
+      "AM",
+      "AT",
+      "CA",
+      "CH",
+      "DE",
+      "EE",
+      "FI",
+      "GB",
+      "HK",
+      "IT",
+      "ME",
+      "NL",
+      "PL",
+      "SA",
+      "SE",
+      "UM",
+      "US",
+      "VI"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/aviamastersgh/vpn-free-russia@main/all_configs.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 180,
+    "countries": [
+      "AT",
+      "AU",
+      "BG",
+      "BL",
+      "CY",
+      "CZ",
+      "DE",
+      "EE",
+      "FI",
+      "FR",
+      "GE",
+      "HK",
+      "IL",
+      "IN",
+      "IT",
+      "JP"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/barry-far/V2ray-config@main/Splitted-By-Protocol/trojan.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 180,
+    "countries": [
+      "BH",
+      "CA",
+      "CR",
+      "DE",
+      "FI",
+      "IQ",
+      "JP",
+      "ME",
+      "MY",
+      "NG",
+      "SG",
+      "TR",
+      "UM",
+      "US"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/penhandev/AutoAiVPN@main/allConfigs.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 3,
+    "fail_count": 1,
+    "node_count": 180,
+    "countries": [
+      "AT",
+      "CA",
+      "DE",
+      "EE",
+      "ES",
+      "FI",
+      "FR",
+      "GB",
+      "IT",
+      "JP",
+      "NL",
+      "SG",
+      "TR",
+      "US"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/barry-far/V2ray-config@main/Splitted-By-Protocol/vless.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 180,
+    "countries": [
+      "BG",
+      "CA",
+      "DE",
+      "ES",
+      "FI",
+      "GB",
+      "ME",
+      "NL",
+      "PL",
+      "SV",
+      "TR",
+      "UM",
+      "US"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/zieng2/wl@main/vless_universal.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 39,
+    "countries": [
+      "CA",
+      "CH",
+      "DE",
+      "ES",
+      "FR",
+      "GB",
+      "GR",
+      "IT",
+      "LV",
+      "NL",
+      "PL",
+      "RO",
+      "US"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/iboxz/free-v2ray-collector@main/main/shadowsocks.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 37,
+    "countries": [
+      "AT",
+      "CA",
+      "CH",
+      "CO",
+      "DE",
+      "FI",
+      "FR",
+      "GB",
+      "NL",
+      "SG",
+      "US",
+      "ZA"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/protocols/vmess.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 3,
+    "fail_count": 1,
+    "node_count": 180,
+    "countries": [
+      "BR",
+      "CL",
+      "DE",
+      "FI",
+      "GB",
+      "HK",
+      "JP",
+      "TR",
+      "TW",
+      "US"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/protocols/vmess_base64.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 3,
+    "fail_count": 1,
+    "node_count": 180,
+    "countries": [
+      "BR",
+      "CL",
+      "DE",
+      "FI",
+      "GB",
+      "HK",
+      "JP",
+      "TR",
+      "TW",
+      "US"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/iboxz/free-v2ray-collector@main/main/vmess.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 20,
+    "countries": [
+      "AE",
+      "AT",
+      "CA",
+      "CO",
+      "DE",
+      "HK",
+      "PL",
+      "US"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/igareck/vpn-configs-for-russia@main/WHITE-SNI-RU-all.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 10,
+    "countries": [
+      "CH",
+      "DE",
+      "GB",
+      "KZ",
+      "LV",
+      "NL",
+      "US"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/mahsanet/MahsaFreeConfig@main/mtn/sub_1.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 8,
+    "countries": [
+      "CH",
+      "DE",
+      "IT",
+      "SA"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/penhandev/AutoAiVPN@main/iran.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 3,
+    "fail_count": 1,
+    "node_count": 180,
+    "countries": [
+      "ES",
+      "US"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/miladtahanian/V2RayCFGDumper@main/sub.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 152,
+    "countries": [
+      "AZ",
+      "FR"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/top100.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 3,
+    "fail_count": 1,
+    "node_count": 98,
+    "countries": [
+      "CA",
+      "US"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/MatinGhanbari/v2ray-configs@main/subscriptions/filtered/subs/hysteria2.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 2,
+    "countries": [
+      "FR",
+      "NL"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/penhandev/AutoAiVPN@main/russia.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 3,
+    "fail_count": 1,
+    "node_count": 180,
+    "countries": [
+      "DE"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/SoliSpirit/v2ray-configs@main/all_configs.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 180,
+    "countries": [
+      "EE"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/Edsel-Rahimi/Ariston@data/gold.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 3,
+    "fail_count": 1,
+    "node_count": 180,
+    "countries": [
+      "CH"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/ShatakVPN/ConfigForge-V2Ray@main/configs/all.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 180,
+    "countries": [
+      "FR"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/Countries/United_States.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 180,
+    "countries": [
+      "US"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/Countries/The_Netherlands.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 145,
+    "countries": [
+      "NL"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/Countries/Japan.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 69,
+    "countries": [
+      "JP"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/Countries/France.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 63,
+    "countries": [
+      "FR"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/Countries/Germany.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 60,
+    "countries": [
+      "DE"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/Edsel-Rahimi/Ariston@data/by-operator/irancell.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 3,
+    "fail_count": 1,
+    "node_count": 53,
+    "countries": [
+      "CH"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/Countries/Singapore.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 50,
+    "countries": [
+      "SG"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/Countries/United_Kingdom.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 32,
+    "countries": [
+      "GB"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/Countries/Canada.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 26,
+    "countries": [
+      "CA"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/Countries/Finland.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 23,
+    "countries": [
+      "FI"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/Countries/Poland.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 19,
+    "countries": [
+      "PL"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/Countries/Italy.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 1,
+    "fail_count": 1,
+    "node_count": 17,
+    "countries": [
+      "IT"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/Countries/Sweden.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 16,
+    "countries": [
+      "SE"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/Countries/Switzerland.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 13,
+    "countries": [
+      "CH"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/Countries/South_Korea.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 11,
+    "countries": [
+      "KR"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/Countries/Spain.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 8,
+    "countries": [
+      "ES"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/Countries/Hong_Kong.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 7,
+    "countries": [
+      "HK"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/Countries/Turkey.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 1,
+    "fail_count": 1,
+    "node_count": 7,
+    "countries": [
+      "TR"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/Countries/Austria.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 2,
+    "fail_count": 1,
+    "node_count": 5,
+    "countries": [
+      "AT"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/Countries/Brazil.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 1,
+    "fail_count": 1,
+    "node_count": 5,
+    "countries": [
+      "BR"
+    ]
+  },
+  {
+    "url": "https://cdn.jsdelivr.net/gh/0xRadikal/Free-v2ray-Configs@main/Countries/Australia.txt",
+    "last_success": "2026-12-02T22:20:57.053576+03:00",
+    "success_count": 3,
+    "fail_count": 1,
+    "node_count": 4,
+    "countries": [
+      "AU"
+    ]
+  }
+]

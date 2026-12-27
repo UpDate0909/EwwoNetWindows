@@ -1,0 +1,16 @@
+{
+  "id": 722,
+  "name": "WD-TTL2-FakeTLS-Seq10K-MD-S2",
+  "type": 7,
+  "engine": "windivert",
+  "split_pos": 2,
+  "split_delay_ms": 0,
+  "fake_ttl": 2,
+  "fake_seq_offset": -10000,
+  "fake_tls": true,
+  "multi_split": 4,
+  "multi_disorder": true,
+  "tls_rec_pos": -201,
+  "disorder": true,
+  "score": 99
+}

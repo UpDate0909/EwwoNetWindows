@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>EwwoNet</AssemblyName>
+    <Version>2.10.265</Version>
+    <Company>Ewwo</Company>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>True</UseWindowsForms>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>5</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <ApplicationIcon>..\..\assets\EwwoNet.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="Program.NativeWinInet.cs" />
+    <Compile Include="Program.Helpers.cs" />
+    <Compile Include="Program.DnsRecovery.cs" />
+    <Compile Include="Program.ShortcutsAndUninstall.cs" />
+    <Compile Include="Program.TrayAndWatchdog.cs" />
+    <Compile Include="Program.Updater.cs" />
+    <Compile Include="Program.LifecycleCleanup.cs" />
+    <Compile Include="MainWindow.cs" />
+    <Compile Include="MainWindow.Layout.cs" />
+    <Compile Include="MainWindow.SettingsPanel.cs" />
+    <Compile Include="MainWindow.SettingsSync.cs" />
+    <Compile Include="MainWindow.PoolsAndApps.cs" />
+    <Compile Include="MainWindow.Telemetry.cs" />
+    <Compile Include="MainWindow.TelemetryView.cs" />
+    <Compile Include="MainWindow.Countries.cs" />
+    <Compile Include="MainWindow.Updater.cs" />
+    <Compile Include="MainWindowProxyBatch.cs" />
+    <Compile Include="CalibrationForm.cs" />
+    <Compile Include="AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Core" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+  </ItemGroup>
+</Project>
