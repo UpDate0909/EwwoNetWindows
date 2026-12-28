@@ -170,16 +170,26 @@ namespace EwwoNet
                         appToolTip.SetToolTip(btnAppUpdate, nextTip);
                     }
                 }
-                btnAppUpdate.Location = new Point(10, 88);
-                btnAppUpdate.Size = new Size(188, 32);
-                btnDonate.Location = new Point(204, 88);
-                btnDonate.Size = new Size(formW - 214, 32);
-                if (!string.Equals(btnDonate.Text, "💙 Поддержать", StringComparison.Ordinal))
+                btnAppUpdate.Location = new Point(10, 126);
+                btnAppUpdate.Size = new Size(formW - 20, 30);
+                if (btnAbout != null)
                 {
-                    btnDonate.Text = "💙 Поддержать";
+                    btnAbout.Location = new Point(10, 88);
+                    btnAbout.Size = new Size(118, 32);
+                    btnAbout.Visible = bottomAllowed;
+                }
+                btnDonate.Location = new Point(134, 88);
+                btnDonate.Size = new Size(formW - 144, 32);
+                if (!string.Equals(btnDonate.Text, "💙 Поблагодарить", StringComparison.Ordinal))
+                {
+                    btnDonate.Text = "💙 Поблагодарить";
                 }
                 btnAppUpdate.Visible = bottomAllowed;
                 btnDonate.Visible = bottomAllowed;
+                if (bottomAllowed && ClientSize.Height != 166)
+                {
+                    ClientSize = new Size(formW, 166);
+                }
             }
             else
             {
@@ -188,13 +198,23 @@ namespace EwwoNet
                 {
                     appToolTip.SetToolTip(btnAppUpdate, "");
                 }
-                btnDonate.Location = new Point(10, 88);
-                btnDonate.Size = new Size(formW - 20, 32);
-                if (!string.Equals(btnDonate.Text, "💙 Поблагодарить разработчика", StringComparison.Ordinal))
+                if (btnAbout != null)
                 {
-                    btnDonate.Text = "💙 Поблагодарить разработчика";
+                    btnAbout.Location = new Point(10, 88);
+                    btnAbout.Size = new Size(118, 32);
+                    btnAbout.Visible = bottomAllowed;
+                }
+                btnDonate.Location = new Point(134, 88);
+                btnDonate.Size = new Size(formW - 144, 32);
+                if (!string.Equals(btnDonate.Text, "💙 Поблагодарить", StringComparison.Ordinal))
+                {
+                    btnDonate.Text = "💙 Поблагодарить";
                 }
                 btnDonate.Visible = bottomAllowed;
+                if (bottomAllowed && ClientSize.Height != 132)
+                {
+                    ClientSize = new Size(formW, 132);
+                }
             }
         }
 

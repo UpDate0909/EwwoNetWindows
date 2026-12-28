@@ -8,7 +8,7 @@ $repoRoot = Split-Path -Parent $PSScriptRoot
 Push-Location $repoRoot
 try {
     $versionFile = Join-Path $repoRoot 'VERSION'
-    $version = '2.10.266'
+    $version = '2.10.267'
     if (Test-Path $versionFile) {
         $rawVersion = (Get-Content -Raw -Path $versionFile).Trim()
         if (-not [string]::IsNullOrWhiteSpace($rawVersion)) {

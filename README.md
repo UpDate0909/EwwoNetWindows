@@ -1,7 +1,7 @@
 # EwwoNet для Windows — Автономный ускоритель интернета и умной маршрутизации
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20x64-0078D6?style=flat-square&logo=windows)](#)
-[![Version](https://img.shields.io/badge/Version-v2.10.266-22C55E?style=flat-square)](https://github.com/UpDate0909/EwwoNetWindows/releases)
+[![Version](https://img.shields.io/badge/Version-v2.10.267-22C55E?style=flat-square)](https://github.com/UpDate0909/EwwoNetWindows/releases)
 [![Core](https://img.shields.io/badge/Core-Go%201.27%20%2B%20C%23%20WinForms-00ADD8?style=flat-square)](#стек-технологий-и-инженерные-решения)
 [![Telegram](https://img.shields.io/badge/Telegram-%40UpDate0909-26A5E4?style=flat-square&logo=telegram)](https://t.me/UpDate0909)
 [![Donate](https://img.shields.io/badge/%D0%9F%D0%BE%D0%B1%D0%BB%D0%B0%D0%B3%D0%BE%D0%B4%D0%B0%D1%80%D0%B8%D1%82%D1%8C-%D0%9D%D0%B0%20%D0%BA%D0%BE%D1%84%D0%B5-FF6B6B?style=flat-square)](https://ewwonet.ewwo.workers.dev/donate/)
@@ -25,8 +25,8 @@
 
 ## Скачивание и автообновление
 
-- **Актуальный установщик Windows x64:** [Releases → EwwoNet_v2.10.266_Setup.exe](https://github.com/UpDate0909/EwwoNetWindows/releases/latest)
-- **Установка:** запустите `EwwoNet_v2.10.266_Setup.exe` — мастер сам настроит службу, ярлыки, запись в «Программах и компонентах» и запустит программу.
+- **Актуальный установщик Windows x64:** [Releases → EwwoNet_v2.10.267_Setup.exe](https://github.com/UpDate0909/EwwoNetWindows/releases/latest)
+- **Установка:** запустите `EwwoNet_v2.10.267_Setup.exe` — мастер сам настроит службу, ярлыки, запись в «Программах и компонентах» и запустит программу.
 - **Обновление по воздуху (OTA):**
   - В фоне проверяет манифест `/api/latest`, скачивает новую версию из GitHub Releases / официального сайта и проверяет `SHA-256`, размер и PE-заголовок `MZ`.
   - Показывает уведомление с кнопкой **«Обновить»**.
@@ -107,7 +107,7 @@ flowchart TD
 go vet ./...
 go test ./...
 
-# Сборка установщика dist\EwwoNet_v2.10.266_Setup.exe
+# Сборка установщика dist\EwwoNet_v2.10.267_Setup.exe
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\package_setup.ps1
 ```
 

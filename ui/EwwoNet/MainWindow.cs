@@ -105,6 +105,7 @@ namespace EwwoNet
         private PillLabel lblReadyAG;
         private const bool ShowSettingsUI = false;
         private Button btnOpenSettings;
+        private Button btnAbout;
         private Button btnDonate;
         private Button btnAppUpdate;
         private ToolTip appToolTip;

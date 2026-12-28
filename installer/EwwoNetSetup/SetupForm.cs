@@ -47,7 +47,7 @@ namespace EwwoNetSetup
             public IntPtr pOptions;
         }
 
-        public const string VersionName = "2.10.266";
+        public const string VersionName = "2.10.267";
         public const string PublisherName = "Ewwo";
         public const string SiteUrl = "https://ewwonet.ewwo.workers.dev";
 
@@ -2315,8 +2315,10 @@ namespace EwwoNetSetup
                     "ewwonet_config.json",
                     "data\\knowledge_base.json",
                     "data\\direct_apps.json",
+                    "data\\verified_overseas_pool.json",
                     "data\\working_dns_pool.json",
                     "data\\working_desync_strategies.json",
+                    "data\\working_desync_strategy.json",
                     "data\\working_sources.json"
                 };
                 foreach (string rel in relFiles)
@@ -2667,6 +2669,10 @@ namespace EwwoNetSetup
                             entryNorm.Equals("ewwonet_config.json", StringComparison.OrdinalIgnoreCase) ||
                             entryNorm.Equals("data/knowledge_base.json", StringComparison.OrdinalIgnoreCase) ||
                             entryNorm.Equals("data/direct_apps.json", StringComparison.OrdinalIgnoreCase) ||
+                            entryNorm.Equals("data/verified_overseas_pool.json", StringComparison.OrdinalIgnoreCase) ||
+                            entryNorm.Equals("data/working_sources.json", StringComparison.OrdinalIgnoreCase) ||
+                            entryNorm.Equals("data/working_desync_strategies.json", StringComparison.OrdinalIgnoreCase) ||
+                            entryNorm.Equals("data/working_desync_strategy.json", StringComparison.OrdinalIgnoreCase) ||
                             entryNorm.Equals("data/working_dns_pool.json", StringComparison.OrdinalIgnoreCase);
                         if (isPreservedUserData && File.Exists(destPath))
                         {

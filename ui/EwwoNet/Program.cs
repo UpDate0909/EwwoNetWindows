@@ -48,7 +48,7 @@ namespace EwwoNet
             public IntPtr pOptions;
         }
 
-        public const string VersionName = "2.10.266";
+        public const string VersionName = "2.10.267";
         public const string PublisherName = "Ewwo";
         public const string SiteUrl = "https://ewwonet.ewwo.workers.dev";
         public const string DonateUrl = "https://ewwonet.ewwo.workers.dev/donate/";
@@ -610,6 +610,20 @@ namespace EwwoNet
                     ToolStripMenuItem calItem = new ToolStripMenuItem("Калибровка и сброс сети...", null, delegate { RunCalibrationDialog(appDir); });
                     calItem.Font = new Font(contextMenu.Font, FontStyle.Bold);
                     contextMenu.Items.Add(calItem);
+
+                    ToolStripMenuItem aboutItem = new ToolStripMenuItem("🌐 О программе", null, delegate
+                    {
+                        try
+                        {
+                            ProcessStartInfo psi = new ProcessStartInfo(SiteUrl);
+                            psi.UseShellExecute = true;
+                            using (Process p = Process.Start(psi)) { }
+                        }
+                        catch
+                        {
+                        }
+                    });
+                    contextMenu.Items.Add(aboutItem);
 
                     ToolStripMenuItem donateItem = new ToolStripMenuItem("💙 Поблагодарить разработчика", null, delegate
                     {

@@ -2,12 +2,12 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 
 [assembly: AssemblyTitle("EwwoNet")]
-[assembly: AssemblyDescription("EwwoNet v2.10.266 (Ewwo)")]
+[assembly: AssemblyDescription("EwwoNet v2.10.267 (Ewwo)")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Ewwo")]
 [assembly: AssemblyProduct("EwwoNet")]
 [assembly: AssemblyCopyright("Copyright © Ewwo 2026")]
 [assembly: AssemblyTrademark("EwwoNet")]
-[assembly: AssemblyVersion("2.10.266.0")]
-[assembly: AssemblyFileVersion("2.10.266.0")]
-[assembly: AssemblyInformationalVersion("2.10.266")]
+[assembly: AssemblyVersion("2.10.267.0")]
+[assembly: AssemblyFileVersion("2.10.267.0")]
+[assembly: AssemblyInformationalVersion("2.10.267")]

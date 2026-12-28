@@ -1,3 +1,10 @@
+## [2.10.267] - 2026-12-28
+
+### Сохранение найденных узлов при обновлении и кнопка «О программе» → сайт
+- `installer/EwwoNetSetup/SetupForm.cs`: в `isPreservedUserData` и `MigrateLegacyInstallData` добавлены `data/verified_overseas_pool.json`, `data/working_sources.json`, `data/working_desync_strategies.json` и `data/working_desync_strategy.json`. При установке новой версии поверх существующей найденный пул узлов больше не затирается пустым `[]` — при запуске `Router.preloadVerifiedPool()` и Stage 1A сначала перепроверяют сохранённые узлы и только затем ищут новые.
+- `ui/EwwoNet/MainWindow.cs`, `MainWindow.Layout.cs`, `MainWindow.Updater.cs`, `Program.cs`, `internal/web/static/index.html`: добавлена кнопка/пункт **«О программе»** (в компактном окне, меню трея и веб-панели), которая по клику сразу открывает официальный сайт `https://ewwonet.ewwo.workers.dev` в новом окне/вкладке браузера. При появлении кнопки обновления `btnAppUpdate` выводится отдельной полноширинной строкой без усечения подписей.
+- `internal/web/server_test.go`: обновлена проверка версии `2.10.267` и наличия ссылки «О программе».
+
 ## [2.10.266] - 2026-12-27
 
 ### Автоматическое устранение гео-блока YouTube на RU/СНГ-видео без ручных переключений

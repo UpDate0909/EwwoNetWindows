@@ -275,10 +275,37 @@ namespace EwwoNet
                 ToggleSettingsView();
             };
 
+            btnAbout = new Button();
+            btnAbout.Text = "🌐 О программе";
+            btnAbout.Location = new Point(10, 88);
+            btnAbout.Size = new Size(118, 32);
+            btnAbout.FlatStyle = FlatStyle.Flat;
+            btnAbout.FlatAppearance.BorderSize = 1;
+            btnAbout.FlatAppearance.BorderColor = Color.FromArgb(56, 189, 248);
+            btnAbout.FlatAppearance.MouseOverBackColor = Color.FromArgb(26, 48, 82);
+            btnAbout.FlatAppearance.MouseDownBackColor = Color.FromArgb(18, 32, 56);
+            btnAbout.BackColor = Color.FromArgb(18, 34, 58);
+            btnAbout.ForeColor = Color.FromArgb(186, 230, 253);
+            btnAbout.Font = TrackFont(new Font("Segoe UI", 8.0f, FontStyle.Bold));
+            btnAbout.Cursor = Cursors.Hand;
+            btnAbout.Visible = !ShowSettingsUI;
+            btnAbout.Click += delegate
+            {
+                try
+                {
+                    ProcessStartInfo psi = new ProcessStartInfo(Program.SiteUrl);
+                    psi.UseShellExecute = true;
+                    using (Process p = Process.Start(psi)) { }
+                }
+                catch
+                {
+                }
+            };
+
             btnDonate = new Button();
-            btnDonate.Text = "💙 Поблагодарить разработчика";
-            btnDonate.Location = new Point(10, 88);
-            btnDonate.Size = new Size(formW - 20, 32);
+            btnDonate.Text = "💙 Поблагодарить";
+            btnDonate.Location = new Point(134, 88);
+            btnDonate.Size = new Size(formW - 144, 32);
             btnDonate.FlatStyle = FlatStyle.Flat;
             btnDonate.FlatAppearance.BorderSize = 1;
             btnDonate.FlatAppearance.BorderColor = Color.FromArgb(56, 189, 248);
@@ -310,8 +337,8 @@ namespace EwwoNet
 
             btnAppUpdate = new Button();
             btnAppUpdate.Text = "⬇ Обновить";
-            btnAppUpdate.Location = new Point(10, 88);
-            btnAppUpdate.Size = new Size(188, 32);
+            btnAppUpdate.Location = new Point(10, 126);
+            btnAppUpdate.Size = new Size(formW - 20, 30);
             btnAppUpdate.FlatStyle = FlatStyle.Flat;
             btnAppUpdate.FlatAppearance.BorderSize = 1;
             btnAppUpdate.FlatAppearance.BorderColor = Color.FromArgb(56, 189, 248);
@@ -367,6 +394,7 @@ namespace EwwoNet
             Controls.Add(pnlSettings);
             Controls.Add(btnOpenSettings);
             Controls.Add(btnAppUpdate);
+            Controls.Add(btnAbout);
             Controls.Add(btnDonate);
             Controls.Add(pnlReadinessBar);
             Controls.Add(pnlHeader);
@@ -404,7 +432,7 @@ namespace EwwoNet
 #pragma warning disable 162, 429
             if (!ShowSettingsUI) return;
             if (pnlSettings == null) return;
-            int compactH = ShowSettingsUI ? 140 : 132;
+            int compactH = ShowSettingsUI ? 140 : (appUpdateVisible ? 166 : 132);
             try
             {
                 if (!pnlSettings.Visible)
@@ -420,6 +448,7 @@ namespace EwwoNet
                     if (pnlReadinessBar != null) pnlReadinessBar.Visible = false;
                     if (btnOpenSettings != null) btnOpenSettings.Visible = false;
                     if (btnAppUpdate != null) btnAppUpdate.Visible = false;
+                    if (btnAbout != null) btnAbout.Visible = false;
                     if (btnDonate != null) btnDonate.Visible = false;
                     pnlSettings.Visible = true;
                     pnlSettings.BringToFront();
@@ -439,6 +468,7 @@ namespace EwwoNet
                     if (pnlReadinessBar != null) pnlReadinessBar.Visible = true;
                     if (btnOpenSettings != null) btnOpenSettings.Visible = ShowSettingsUI;
                     if (btnAppUpdate != null) btnAppUpdate.Visible = !ShowSettingsUI && appUpdateVisible;
+                    if (btnAbout != null) btnAbout.Visible = !ShowSettingsUI;
                     if (btnDonate != null) btnDonate.Visible = !ShowSettingsUI;
                     ClientSize = new Size(340, compactH);
                     Invalidate();
@@ -452,6 +482,7 @@ namespace EwwoNet
                 if (pnlReadinessBar != null) pnlReadinessBar.Visible = !open;
                 if (btnOpenSettings != null) btnOpenSettings.Visible = !open && ShowSettingsUI;
                 if (btnAppUpdate != null) btnAppUpdate.Visible = !open && !ShowSettingsUI && appUpdateVisible;
+                if (btnAbout != null) btnAbout.Visible = !open && !ShowSettingsUI;
                 if (btnDonate != null) btnDonate.Visible = !open && !ShowSettingsUI;
                 ClientSize = new Size(340, open ? 450 : compactH);
                 Invalidate();
