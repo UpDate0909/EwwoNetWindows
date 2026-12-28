@@ -1,4 +1,50 @@
+## [2.10.270] - 2026-12-28
+
+### Откат регрессионных правок v2.10.268–2.10.269 к проверенной базе v2.10.267
+- Откачены изменения в `internal/checker/checker_google_probe.go`, `internal/protocols/manager/manager.go`, `manager_capabilities.go`, `manager_pool_update.go` и `manager_select.go`, из-за которых в `v2.10.269` отключалась проверка Gemini внутри проверки Google, таймауты оставляли нестабильные узлы непомеченными (`nil`), а они перебивали рабочие узлы и мешали работе Antigravity и сервисов Google.
+- Сохранены только доказанно безопасные улучшения:
+  - `internal/procmon/procmon_windows.go`: запас буфера `+size/2+8192` байт, обработка `ERROR_MORE_DATA` и до `8` попыток чтения таблиц сокетов Windows (устранён пропуск процессов при высокой нагрузке).
+  - `scripts/package_setup.ps1`: строгий запуск всех Go-тестов отдельным шагом до компиляции и упаковки.
+  - Обход российских ТВ-доменов (`24h.tv` и др.) напрямую без прокси и улучшения закрытия `tun0` для Android/TV.
+- Удалены неисправные локальные установщики `v2.10.268` и `v2.10.269`.
+
+## [2.10.269] - 2026-12-28 (отозвана / заменена на 2.10.270)
+
+### Приоритет чистых Google-узлов над пингом и сброс залипания на грязном узле
+- `internal/protocols/manager/manager_select.go`: проверка `isFlaggedCleanNode` (`google_clean = false` / `cf_clean = false`) перенесена выше `managerLatencyTier`, `isCDNOrCloudflareRelayNode`, `selectProtocolSecurityTier` и `managerBidirectionalSpeedTier`. Узлы, зависающие на ответах Google (как `KZ 136.176.125.9:19999`, `249 мс`, таймаут на ~20 КБ), больше не побеждают чистые узлы (`IT 257 мс`, `DE 375–448 мс`, `44–57 Мбит/с`).
+- `internal/protocols/manager/manager_pool_update.go`: при удержании `activeNode` узел с `google_clean = false` / `cf_clean = false` сразу теряет приоритет, если в пуле есть проверенный чистый узел.
+- Добавлен регрессионный тест `TestSelectBestNode_CleanGoogleBeatsFasterGoogleDirtyAndDropsStickiness`.
+
+## [2.10.268] - 2026-12-28
+
+### Исправление доступа к Google и авторизации Google / YouTube на Windows (`google_clean = 0`)
+- `internal/checker/checker_google_probe.go`: добавлена функция `ProbeNodeGoogleSearchOnlyClean`, отделяющая проверку Google Search/Home/Accounts от `gemini.google.com` (для Gemini уже есть отдельная проверка `ProbeNodeGeminiClean`). Капча `/sorry/` на Gemini больше не помечает весь пул прокси как «плохой для Google».
+- `internal/protocols/manager/manager_capabilities.go` и `manager.go`:
+  - Увеличен таймаут проверки Google `defaultGoogleCleanProbeTimeout` (`9s → 14s`).
+  - Временные сбои сети и таймауты (`isTransientCleanProbeError`) больше не записывают постоянный флаг `false` на узлы пула — такие узлы остаются непроверенными и перепроверяются в следующей волне.
+  - Добавлено автоматическое самовосстановление: если `google_clean = 0` и непроверенных узлов не осталось, пул автоматически перепроверяет ранее отсеянные узлы, чтобы не застревать на фальшиво-грязных или нестабильных прокси (вроде `CH 178.83.209.27` и `IT 202.50.253.110`).
+- `internal/procmon/procmon_windows.go`: добавлен запас буфера `+4096` байт и до `8` попыток при чтении таблиц сокетов Windows (`GetExtendedTcpTable` / `GetExtendedUdpTable`), устранив случайный пропуск процесса при высокой нагрузке на соединения.
+- `scripts/package_setup.ps1`: добавлен обязательный шаг запуска всех Go-тестов строго **до** компиляции `ewwonet_core.exe` и упаковки установщика.
+- Добавлен unit-тест `internal/protocols/manager/google_clean_selfheal_test.go`.
+
 ## [2.10.267] - 2026-12-28
+
+### Дополнение Go-ядра (Android/TV, без пересборки Windows): мгновенное и ограниченное по времени закрытие `tun0`
+- `internal/tun/netstack.go`: `Netstack.Close()` теперь ограничивает ожидание `ns.stack.Wait()` + `ns.wg.Wait()` таймаутом `netstackCloseTimeout = 1500ms` (вместо бесконечного ожидания зависших DNS/TCP/UDP потоков по `6–75s`).
+- `internal/tun/manager_other.go`: добавлен метод `Manager.CloseFDNow()`, немедленно отменяющий `pumpInbound` и закрывающий `tunFD` под `m.mu` без ожидания `m.opMu` и `ns.Close()`; `sync.Once` защищает каждый дескриптор от двойного закрытия, добавлено явное логирование `Android/Unix TUN FD %d closed (err=%v)` и ограниченное ожидание `m.wg.Wait()` (`1000ms`).
+- `pkg/mobilecore/core.go` и `start_vpn_other.go`: добавлен счётчик поколений `stopGen`, гарантирующий, что `StopVPN()` закрывает `tunFD` немедленно (до захвата `vpnMu`) и что параллельный `StartVPNWithFD` не может заново открыть туннель после `StopVPN()`. Также `startVPNWithFDPlatform` гарантированно закрывает `tunFD` на всех путях ранней ошибки до `StartWithFD`.
+- Добавлены unit-тесты `internal/tun/netstack_close_test.go` и `internal/tun/manager_other_test.go`.
+
+### Дополнение Go-ядра: прямой обход для 24ТВ (`24h.tv`) и `ProxyAddr()` для ТВ OTA
+- `internal/dns/pac_rules.go`: добавлены российские ТВ/OTT-домены `24h.tv` (включая `cdn.media.24h.tv`, `mskix.24h.tv`), `smotreshka.tv`, `peers.tv`, `limehd.tv`, `premier.one`, `more.tv` в `russianExactOrSuffix` (строго `laneDirect`, без проксирования). Добавлен тест в `pac_rules_test.go`.
+- `pkg/mobilecore/bridge.go`: добавлен `ProxyAddr()` для резервной загрузки OTA-обновлений ТВ через локальный прокси ядра при блокировке `workers.dev` / GitHub провайдером.
+
+### Исправление стабильности `ewwocore.aar` для Android/Салют ТВ (без пересборки Windows)
+- `internal/router/android_youtube_selfheal.go`, `pkg/mobilecore/core.go`, `start_vpn_other.go`: убраны запуск `TriggerAndroidYouTubeProbe` при старте VPN/прогреве и вызовы `RecordDialFailure` / `RotateNode` против глобального пула прокси (причина ротации узлов и обрывов приложений на Салют ТВ `1.103.91-b32274` в `EwwoNetTV v2.10.270`). Оставлен только пассивный неразрушающий 30-минутный откат `androidYouTubeOverseasUntil` при реальном сбое YouTube desync.
+
+### Дополнение Go-ядра для Android/Android TV (`ewwocore.aar`, без пересборки Windows)
+- `internal/router/android_youtube_selfheal.go`, `router.go`, `router_desync.go`, `router_tun.go`, `pkg/mobilecore/bridge.go`, `core.go`, `start_vpn_other.go`: добавлено автоматическое самовосстановление YouTube строго на Android без `WinDivert` (`runtime.GOOS == "android"` / `!kernelActive`): фоновая проверка `GET https://www.youtube.com/generate_204` через прямой socket desync; при сбое (или первом реальном runtime-сбое desync на любом YouTube-хосте) **все** хосты YouTube (`youtube.com`, `youtubei.googleapis.com`, `googlevideo.com`, `ytimg.com`, `ggpht.com`) переводятся на проверенный зарубежный прокси-туннель на `30 минут` (без 6-секундных зависаний и ежеминутного отката), с проверкой реального ответа YouTube через выбранный узел и сбросом при ручном `TriggerScan`.
+- Поведение Windows с `WinDivert 2.2.1` не изменено; добавлен unit-тест `internal/router/android_youtube_selfheal_test.go`.
 
 ### Сохранение найденных узлов при обновлении и кнопка «О программе» → сайт
 - `installer/EwwoNetSetup/SetupForm.cs`: в `isPreservedUserData` и `MigrateLegacyInstallData` добавлены `data/verified_overseas_pool.json`, `data/working_sources.json`, `data/working_desync_strategies.json` и `data/working_desync_strategy.json`. При установке новой версии поверх существующей найденный пул узлов больше не затирается пустым `[]` — при запуске `Router.preloadVerifiedPool()` и Stage 1A сначала перепроверяют сохранённые узлы и только затем ищут новые.

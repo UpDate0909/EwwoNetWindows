@@ -126,6 +126,9 @@ func (r *Router) isDesyncTargetInCooldown(targetLabel string, kernelActive bool)
 	if !dns.IsGoogleVideoDomain(clean) && (kernelActive || !dns.IsYouTubeDomain(clean)) {
 		return false
 	}
+	if !kernelActive && (dns.IsGoogleVideoDomain(clean) || dns.IsYouTubeDomain(clean)) && r.isAndroidYouTubeOverseasActive(config.Get(), kernelActive) {
+		return true
+	}
 	r.videoDesyncCooldownMu.RLock()
 	entry, ok := r.videoDesyncCooldown[clean]
 	r.videoDesyncCooldownMu.RUnlock()
@@ -169,6 +172,10 @@ func (r *Router) recordDesyncTargetFailure(targetLabel string, kernelActive bool
 	r.videoDesyncCooldown[clean] = entry
 	r.videoDesyncCooldownMu.Unlock()
 
+	if !kernelActive && (isVideo || isNonKernelYT) {
+		r.activateAndroidYouTubeOverseas()
+	}
+
 	if !isVideo {
 		return
 	}
@@ -202,6 +209,9 @@ func (r *Router) clearVideoDesyncCooldown(targetLabel string) {
 	r.videoDesyncCooldownMu.Lock()
 	delete(r.videoDesyncCooldown, clean)
 	r.videoDesyncCooldownMu.Unlock()
+	if (dns.IsYouTubeDomain(clean) || dns.IsGoogleVideoDomain(clean)) && (desync.GlobalKernelEngine() == nil || !desync.GlobalKernelEngine().IsActive()) {
+		r.ClearAndroidYouTubeOverseas()
+	}
 }
 
 func (r *Router) tryDesyncStandbyFailover(ctx context.Context, targetAddr string, firstHello []byte, failedStrat desync.Strategy) (net.Conn, []byte, desync.Strategy, int64, error) {

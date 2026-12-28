@@ -53,6 +53,7 @@ type androidCore struct {
 	shutdownCh    chan struct{}
 	initialized   bool
 	vpnActive     atomic.Bool
+	stopGen       atomic.Uint64
 }
 
 var (
@@ -255,6 +256,15 @@ func (c *androidCore) backgroundWarmupLoop() {
 }
 
 func (c *androidCore) stop() error {
+	c.stopGen.Add(1)
+	c.vpnActive.Store(false)
+	c.opMu.Lock()
+	tunPre := c.tunMgr
+	c.opMu.Unlock()
+	if tunPre != nil {
+		tunPre.CloseFDNow()
+	}
+
 	c.vpnMu.Lock()
 	defer c.vpnMu.Unlock()
 
@@ -326,6 +336,16 @@ func StopVPN() error {
 		clearSocketProtectPlatform()
 		return nil
 	}
+	inst.stopGen.Add(1)
+	inst.vpnActive.Store(false)
+	inst.opMu.Lock()
+	tunPre := inst.tunMgr
+	inst.opMu.Unlock()
+	// Close the TUN FD immediately without waiting on vpnMu/opMu/Netstack drain.
+	if tunPre != nil {
+		tunPre.CloseFDNow()
+	}
+
 	inst.vpnMu.Lock()
 	defer inst.vpnMu.Unlock()
 

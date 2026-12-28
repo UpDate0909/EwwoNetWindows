@@ -380,6 +380,9 @@ func (m *Manager) Stop() error {
 	return nil
 }
 
+// CloseFDNow is a no-op on Windows because Wintun adapter teardown is serialized in Stop().
+func (m *Manager) CloseFDNow() {}
+
 // SynchronizeTunState reconciles the live TUN state with enabled and returns the actual running state.
 // If non-admin or Wintun is unavailable, it logs a warning and gracefully falls back to false without crashing.
 func (m *Manager) SynchronizeTunState(ctx context.Context, enabled bool) bool {

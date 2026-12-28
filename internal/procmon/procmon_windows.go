@@ -37,6 +37,7 @@ const (
 	th32csSnapProcess = 0x00000002
 
 	errorInsufficientBuffer = 122
+	errorMoreData           = 234
 	noError                 = 0
 
 	processQueryLimitedInformation = 0x1000
@@ -163,21 +164,27 @@ func fetchExtendedIPTable(proc *syscall.LazyProc, af, tableClass uint32) ([]uint
 		0,
 	)
 	sizePinner.Unpin()
-	if ret != errorInsufficientBuffer || size < 4 {
+	if (ret != errorInsufficientBuffer && ret != errorMoreData) || size < 4 {
 		return nil, false
 	}
 
 	var pinner runtime.Pinner
 	defer pinner.Unpin()
 
-	for attempt := 0; attempt < 5; attempt++ {
+	for attempt := 0; attempt < 8; attempt++ {
 		if size < 4 {
 			return nil, false
 		}
-		words := make([]uint64, (size+7)/8)
+		// Add generous headroom so bursty cross-process socket churn between probe and fill never starves the call.
+		allocSize := size + size/2 + 8192
+		if allocSize < size {
+			return nil, false
+		}
+		words := make([]uint64, (allocSize+7)/8)
 		if len(words) == 0 {
 			return nil, false
 		}
+		size = allocSize
 		pinner.Unpin()
 		pinner.Pin(&words[0])
 		pinner.Pin(&size)
@@ -192,7 +199,7 @@ func fetchExtendedIPTable(proc *syscall.LazyProc, af, tableClass uint32) ([]uint
 		if ret == noError {
 			return words, true
 		}
-		if ret != errorInsufficientBuffer || attempt == 4 {
+		if (ret != errorInsufficientBuffer && ret != errorMoreData) || attempt == 7 {
 			return nil, false
 		}
 	}

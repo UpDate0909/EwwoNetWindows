@@ -1,4 +1,4 @@
-param(
+﻿param(
     [switch]$SkipCoreCheck
 )
 
@@ -84,6 +84,12 @@ try {
             }
         } elseif (-not (Test-Path $sysoFile)) {
             throw "Neither $genSyso nor prebuilt $sysoFile found for ewwonet_core.exe VersionInfo."
+        }
+
+        Write-Host "[0/4] Running Go unit tests strictly BEFORE compiling ewwonet_core.exe..."
+        & go test -count=1 ./internal/... ./pkg/...
+        if ($LASTEXITCODE -ne 0) {
+            throw "go test failed with exit code $LASTEXITCODE — build aborted"
         }
 
         Write-Host "[0/4] Compiling ewwonet_core.exe v$version..."

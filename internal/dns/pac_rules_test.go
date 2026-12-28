@@ -299,6 +299,21 @@ func TestAndroidInfraHostsExcludedFromStrictAIRegionRestrictions(t *testing.T) {
 	if !IsConnectivityCheckDomain("connectivitycheck.android.com") {
 		t.Fatal("expected connectivitycheck.android.com to match IsConnectivityCheckDomain")
 	}
+	for _, ruTV := range []string{
+		"24h.tv",
+		"cdn.media.24h.tv",
+		"mskix.24h.tv",
+		"okko.tv",
+		"smotreshka.tv",
+		"peers.tv",
+		"limehd.tv",
+		"premier.one",
+		"more.tv",
+	} {
+		if !IsRussianDomain(ruTV) {
+			t.Fatalf("expected Russian TV/OTT host %q to match IsRussianDomain", ruTV)
+		}
+	}
 	for _, h := range []string{
 		"mtalk.google.com",
 		"alt2-mtalk.google.com:5228",

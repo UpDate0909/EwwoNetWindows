@@ -159,7 +159,7 @@ func (r *Router) HandleTunTargetForApp(ctx context.Context, dstAddr, sni, appNam
 		}
 		r.allowKernelTarget(dstAddr, targetLabel)
 		dialTimeout := 2500 * time.Millisecond
-		if !kernelActive && isVideoHost && cfg.OverseasEnabled {
+		if !kernelActive && isYouTubeHost && cfg.OverseasEnabled {
 			dialTimeout = 1500 * time.Millisecond
 		}
 		dialCtx, dialCancel := context.WithTimeout(ctx, dialTimeout)

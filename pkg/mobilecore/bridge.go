@@ -83,6 +83,17 @@ func InvokeAPI(method, path, jsonBody string) (string, error) {
 	return rec.buf.String(), nil
 }
 
+// ProxyAddr returns the active local mixed HTTP/SOCKS5 listener address (e.g. "127.0.0.1:41234"),
+// or "" if the core is not initialized. Clients excluded from VpnService (such as the TV OTA updater)
+// can fall back through this proxy when the ISP throttles Cloudflare Workers or GitHub.
+func ProxyAddr() string {
+	inst := core.Load()
+	if inst == nil || inst.rtr == nil {
+		return ""
+	}
+	return inst.rtr.Addr()
+}
+
 // GetStatusJSON returns the real Zero-Mock EwwoNet status JSON payload.
 func GetStatusJSON() (string, error) {
 	return InvokeAPI(http.MethodGet, "/api/status", "")
@@ -93,8 +104,12 @@ func GetLogsJSON() (string, error) {
 	return InvokeAPI(http.MethodGet, "/api/logs", "")
 }
 
-// TriggerScan launches an on-demand proxy scan/warmup wave.
+// TriggerScan launches an on-demand proxy scan/warmup wave and resets the cached
+// Android YouTube desync fallback so a new ISP/Wi-Fi is freshly re-probed.
 func TriggerScan() (string, error) {
+	if inst := core.Load(); inst != nil && inst.rtr != nil {
+		inst.rtr.ClearAndroidYouTubeOverseas()
+	}
 	return InvokeAPI(http.MethodPost, "/api/scan", "")
 }
 

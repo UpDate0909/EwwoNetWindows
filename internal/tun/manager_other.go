@@ -13,6 +13,7 @@ import (
 	"slices"
 	"sync"
 	"sync/atomic"
+	"time"
 
 	"golang.org/x/sys/unix"
 
@@ -21,6 +22,8 @@ import (
 )
 
 const maxTunPacketSize = 65535
+
+var tunPumpWaitTimeout = 1000 * time.Millisecond
 
 // Manager orchestrates the userspace gVisor Netstack over an Android/Unix TUN file descriptor.
 type Manager struct {
@@ -37,9 +40,10 @@ type Manager struct {
 	proxyIPs []net.IP
 	proxyGen uint64
 
-	tunFile   *os.File
-	closeOnce sync.Once
-	netstack  atomic.Pointer[Netstack]
+	tunFile      *os.File
+	tunFD        int
+	closeTunFile func()
+	netstack     atomic.Pointer[Netstack]
 
 	runCancel context.CancelFunc
 	watchStop func() bool
@@ -200,7 +204,8 @@ func (m *Manager) StartWithFD(ctx context.Context, tunFD int, mtu int) error {
 	var closeFileOnce sync.Once
 	closeTunFile := func() {
 		closeFileOnce.Do(func() {
-			_ = tunFile.Close()
+			cErr := tunFile.Close()
+			diag.Log("TUN", "Android/Unix TUN FD %d closed (err=%v)", tunFD, cErr)
 		})
 	}
 
@@ -237,6 +242,8 @@ func (m *Manager) StartWithFD(ctx context.Context, tunFD int, mtu int) error {
 
 	m.mu.Lock()
 	m.tunFile = tunFile
+	m.tunFD = tunFD
+	m.closeTunFile = closeTunFile
 	m.runCancel = cancel
 	m.netstack.Store(ns)
 	m.running.Store(true)
@@ -298,31 +305,21 @@ func (m *Manager) pumpInbound(ctx context.Context, tunFile *os.File, ns *Netstac
 	}
 }
 
-// Stop shuts down the TUN packet pump, closes gVisor Netstack, and closes the TUN FD.
-func (m *Manager) Stop() error {
+// CloseFDNow immediately cancels the inbound pump and closes the TUN FD without waiting on opMu or Netstack drain.
+// Safe to call concurrently with StartWithFD or Stop; each session's FD is closed at most once via sync.Once.
+func (m *Manager) CloseFDNow() {
 	if m == nil {
-		return nil
+		return
 	}
-	m.opMu.Lock()
-	defer m.opMu.Unlock()
-	return m.stopLocked()
-}
-
-func (m *Manager) stopLocked() error {
 	m.mu.Lock()
-	nsCurrent := m.netstack.Load()
-	if !m.running.Load() && m.tunFile == nil && nsCurrent == nil {
-		m.mu.Unlock()
-		return nil
-	}
-
 	cancel := m.runCancel
 	stopWatch := m.watchStop
-	tunFile := m.tunFile
-	ns := m.netstack.Swap(nil)
+	closeTunFile := m.closeTunFile
 	m.runCancel = nil
 	m.watchStop = nil
 	m.tunFile = nil
+	m.tunFD = -1
+	m.closeTunFile = nil
 	m.running.Store(false)
 	m.mu.Unlock()
 
@@ -332,13 +329,65 @@ func (m *Manager) stopLocked() error {
 	if cancel != nil {
 		cancel()
 	}
-	if tunFile != nil {
-		_ = tunFile.Close()
+	if closeTunFile != nil {
+		closeTunFile()
+	}
+}
+
+// Stop shuts down the TUN packet pump, closes gVisor Netstack (bounded), and closes the TUN FD immediately.
+func (m *Manager) Stop() error {
+	if m == nil {
+		return nil
+	}
+	m.CloseFDNow()
+	m.opMu.Lock()
+	defer m.opMu.Unlock()
+	return m.stopLocked()
+}
+
+func (m *Manager) stopLocked() error {
+	m.mu.Lock()
+	nsCurrent := m.netstack.Load()
+	if !m.running.Load() && m.tunFile == nil && m.closeTunFile == nil && nsCurrent == nil {
+		m.mu.Unlock()
+		return nil
+	}
+
+	cancel := m.runCancel
+	stopWatch := m.watchStop
+	closeTunFile := m.closeTunFile
+	ns := m.netstack.Swap(nil)
+	m.runCancel = nil
+	m.watchStop = nil
+	m.tunFile = nil
+	m.tunFD = -1
+	m.closeTunFile = nil
+	m.running.Store(false)
+	m.mu.Unlock()
+
+	if stopWatch != nil {
+		stopWatch()
+	}
+	if cancel != nil {
+		cancel()
+	}
+	if closeTunFile != nil {
+		closeTunFile()
 	}
 	if ns != nil {
 		_ = ns.Close()
 	}
-	m.wg.Wait()
+
+	pumpDone := make(chan struct{})
+	go func() {
+		m.wg.Wait()
+		close(pumpDone)
+	}()
+	select {
+	case <-pumpDone:
+	case <-time.After(tunPumpWaitTimeout):
+		diag.Log("TUN", "Android/Unix TUN pump wait timed out after %v — continuing teardown", tunPumpWaitTimeout)
+	}
 
 	diag.Log("TUN", "Android/Unix TUN stopped")
 	return nil

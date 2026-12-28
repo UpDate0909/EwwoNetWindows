@@ -125,6 +125,8 @@ const (
 	dnsUDPTimeout                        = 6 * time.Second
 )
 
+var netstackCloseTimeout = 1500 * time.Millisecond
+
 var udpRelayBufPool = sync.Pool{
 	New: func() any {
 		b := make([]byte, 65535)
@@ -1051,7 +1053,7 @@ func (ns *Netstack) Stats() NetstackStats {
 	}
 }
 
-// Close shuts down the gVisor stack and waits for background pumps to stop.
+// Close shuts down the gVisor stack and waits for background pumps to stop (bounded so VPN teardown never hangs).
 func (ns *Netstack) Close() error {
 	ns.closeOnce.Do(func() {
 		ns.cancel()
@@ -1060,9 +1062,20 @@ func (ns *Netstack) Close() error {
 		}
 		if ns.stack != nil {
 			ns.stack.Close()
-			ns.stack.Wait()
 		}
-		ns.wg.Wait()
+		waitDone := make(chan struct{})
+		go func() {
+			defer close(waitDone)
+			if ns.stack != nil {
+				ns.stack.Wait()
+			}
+			ns.wg.Wait()
+		}()
+		select {
+		case <-waitDone:
+		case <-time.After(netstackCloseTimeout):
+			diag.Log("TUN", "Netstack close drain timed out after %v — continuing teardown", netstackCloseTimeout)
+		}
 		if ns.restoreFilterAAAA && ns.dnsClient != nil {
 			ns.dnsClient.SetFilterAAAA(false)
 		}

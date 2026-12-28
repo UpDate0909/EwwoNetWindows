@@ -44,6 +44,7 @@ const (
 	videoDesyncCooldownTTL           = 60 * time.Second
 	videoDesyncFailThreshold         = 1
 	youtubeMediaOverseasTTL          = 10 * time.Minute
+	androidYouTubeOverseasTTL        = 30 * time.Minute
 	youtubeGlobalFailWindow          = 60 * time.Second
 	youtubeGlobalFailThreshold       = 2
 	subscriptionFetchTimeout         = 20 * time.Second
@@ -108,9 +109,12 @@ type Router struct {
 	videoDesyncCooldownMu sync.RWMutex
 	videoDesyncCooldown   map[string]videoCooldownEntry
 
-	youtubeMediaOverseasUntil atomic.Int64
-	youtubeGlobalFailMu       sync.Mutex
-	youtubeGlobalFails        []time.Time
+	youtubeMediaOverseasUntil   atomic.Int64
+	androidYouTubeOverseasUntil atomic.Int64
+	androidYTProbeRunning       atomic.Bool
+	androidYTProbeLastUnix      atomic.Int64
+	youtubeGlobalFailMu         sync.Mutex
+	youtubeGlobalFails          []time.Time
 
 	agColdStartMu       sync.Mutex
 	agColdStartDoneCh   chan struct{}

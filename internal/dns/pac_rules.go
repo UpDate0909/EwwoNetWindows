@@ -39,6 +39,7 @@ var russianExactOrSuffix = []string{
 	"sberbank.ru", "sber.ru", "tbank.ru", "tinkoff.ru", "alfabank.ru", "vtb.ru",
 	"gosuslugi.ru", "nalog.gov.ru", "mos.ru", "rzd.ru", "pochta.ru",
 	"rutube.ru", "kinopoisk.ru", "ivi.ru", "okko.tv", "start.ru", "wink.ru",
+	"24h.tv", "smotreshka.tv", "peers.tv", "limehd.tv", "premier.one", "more.tv",
 	"dzen.ru", "2gis.ru", "gismeteo.ru", "hh.ru", "habr.com", "pikabu.ru",
 	"lenta.ru", "rbc.ru", "ria.ru", "tass.ru", "rambler.ru",
 	"kaspersky.ru", "kaspersky.com", "drweb.ru", "cdek.ru", "dns-shop.ru",
