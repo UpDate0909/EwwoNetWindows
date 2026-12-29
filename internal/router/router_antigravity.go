@@ -82,7 +82,11 @@ func (r *Router) probeTopAntigravityAIWithDefaultTracked(ctx context.Context, ca
 		if err := checker.ProbeNodeAIEndpoint(pCtx, node, dialFn, pTimeout); err != nil {
 			return err
 		}
-		if gErr := checker.ProbeNodeGoogleGeoCountry(pCtx, node, dialFn, pTimeout); gErr != nil {
+		geoTimeout := pTimeout
+		if geoTimeout < 8*time.Second {
+			geoTimeout = 8 * time.Second
+		}
+		if gErr := checker.ProbeNodeGoogleGeoCountry(pCtx, node, dialFn, geoTimeout); gErr != nil {
 			if errors.Is(gErr, checker.ErrGoogleGeoBanned) {
 				if r != nil && r.pm != nil {
 					id := manager.NodeKey(node)

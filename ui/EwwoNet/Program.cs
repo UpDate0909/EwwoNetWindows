@@ -48,7 +48,7 @@ namespace EwwoNet
             public IntPtr pOptions;
         }
 
-        public const string VersionName = "2.10.270";
+        public const string VersionName = "2.10.271";
         public const string PublisherName = "Ewwo";
         public const string SiteUrl = "https://ewwonet.ewwo.workers.dev";
         public const string DonateUrl = "https://ewwonet.ewwo.workers.dev/donate/";

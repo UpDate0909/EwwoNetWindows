@@ -1,3 +1,12 @@
+## [2.10.271] - 2026-12-29
+
+### Исправление обрывов ИИ-потоков Antigravity (`unexpected EOF` через 20 с) и усиление гео-проверки Google
+- **Дифференциальная проверка `v2.10.267` vs `v2.10.270`:** подтверждено, что `v2.10.270` полностью совпадает с базовой `v2.10.267` по работе с Google, отбору узлов и таймаутам (изменения `v2.10.268–2.10.269` были откачены); сохранены только безопасные улучшения `procmon_windows.go`, прямой обход `24h.tv` и строгие тесты до сборки.
+- **`internal/router/router_mobile_fixes.go`:** увеличен `aiPostHandshakeReadTimeout` с `20s` до `180s` (устранён преждевременный обрыв на 20-й секунде для долгих пауз размышлений и TLS 1.3 pre-connect к `daily-cloudcode-pa.googleapis.com`, `aicode.googleapis.com`, `jetski-webchannel.googleapis.com` и другим ИИ-хостам; для обычных сайтов сохранён `6s`). В `isAITimeoutTarget` добавлен `jetski-webchannel.googleapis.com`.
+- **`internal/router/router_antigravity.go`:** в `probeTopAntigravityAIWithDefaultTracked` для `checker.ProbeNodeGoogleGeoCountry` выставлен минимальный бюджет `8s` (в рамках контекста вызова), чтобы проверка региона Google/YouTube не обрывалась раньше срока и точнее отсеивала узлы с запрещённой геолокацией (`IR`, `RU` и др.).
+- **`internal/router/router_mobile_fixes_test.go`:** обновлены проверки сроков `180s` для ИИ-хостов (включая `daily-cloudcode-pa.googleapis.com`, `aicode.googleapis.com`, `jetski-webchannel.googleapis.com`, `language_server.exe`) и `6s` для обычных сайтов.
+- Версия синхронно обновлена до `2.10.271` во всех компонентах Windows и документации (`EwwoNet_v2.10.271_Setup.exe`).
+
 ## [2.10.270] - 2026-12-28
 
 ### Откат регрессионных правок v2.10.268–2.10.269 к проверенной базе v2.10.267

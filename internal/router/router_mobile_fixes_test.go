@@ -120,25 +120,28 @@ func TestPostHandshakeReadTimeoutForTarget_WireDeadlines(t *testing.T) {
 	if overseasPostHandshakeReadTimeout != 6*time.Second {
 		t.Fatalf("overseasPostHandshakeReadTimeout = %v, want 6s", overseasPostHandshakeReadTimeout)
 	}
-	if got := postHandshakeReadTimeoutForTarget("chat.qwen.ai", "com.android.chrome"); got != 20*time.Second {
-		t.Fatalf("postHandshakeReadTimeoutForTarget(chat.qwen.ai) = %v, want 20s", got)
+	if got := postHandshakeReadTimeoutForTarget("chat.qwen.ai", "com.android.chrome"); got != 180*time.Second {
+		t.Fatalf("postHandshakeReadTimeoutForTarget(chat.qwen.ai) = %v, want 180s", got)
 	}
-	if got := postHandshakeReadTimeoutForTarget("passport.qwen.ai", ""); got != 20*time.Second {
-		t.Fatalf("postHandshakeReadTimeoutForTarget(passport.qwen.ai) = %v, want 20s", got)
+	if got := postHandshakeReadTimeoutForTarget("passport.qwen.ai", ""); got != 180*time.Second {
+		t.Fatalf("postHandshakeReadTimeoutForTarget(passport.qwen.ai) = %v, want 180s", got)
 	}
-	if got := postHandshakeReadTimeoutForTarget("dashscope-intl.aliyuncs.com", ""); got != 20*time.Second {
-		t.Fatalf("postHandshakeReadTimeoutForTarget(dashscope) = %v, want 20s", got)
+	if got := postHandshakeReadTimeoutForTarget("dashscope-intl.aliyuncs.com", ""); got != 180*time.Second {
+		t.Fatalf("postHandshakeReadTimeoutForTarget(dashscope) = %v, want 180s", got)
 	}
-	for _, h := range []string{"alogus.umeng.com", "alogsus.umeng.com", "umeng.com", "ecs.aliyun.com", "oss.aliyuncs.com", "cdn.alicdn.com", "qwen-api.example.com"} {
-		if got := postHandshakeReadTimeoutForTarget(h, ""); got != 20*time.Second {
-			t.Fatalf("postHandshakeReadTimeoutForTarget(%s) = %v, want 20s", h, got)
+	for _, h := range []string{"alogus.umeng.com", "alogsus.umeng.com", "umeng.com", "ecs.aliyun.com", "oss.aliyuncs.com", "cdn.alicdn.com", "qwen-api.example.com", "daily-cloudcode-pa.googleapis.com", "aicode.googleapis.com", "jetski-webchannel.googleapis.com"} {
+		if got := postHandshakeReadTimeoutForTarget(h, ""); got != 180*time.Second {
+			t.Fatalf("postHandshakeReadTimeoutForTarget(%s) = %v, want 180s", h, got)
 		}
 	}
-	if got := postHandshakeReadTimeoutForTarget("1.2.3.4", "com.qwen.app"); got != 20*time.Second {
-		t.Fatalf("postHandshakeReadTimeoutForTarget(com.qwen.app) = %v, want 20s", got)
+	if got := postHandshakeReadTimeoutForTarget("1.2.3.4", "com.qwen.app"); got != 180*time.Second {
+		t.Fatalf("postHandshakeReadTimeoutForTarget(com.qwen.app) = %v, want 180s", got)
 	}
-	if got := postHandshakeReadTimeoutForTarget("104.18.32.47", "Cursor.exe"); got != 20*time.Second {
-		t.Fatalf("postHandshakeReadTimeoutForTarget(Cursor.exe) = %v, want 20s", got)
+	if got := postHandshakeReadTimeoutForTarget("104.18.32.47", "Cursor.exe"); got != 180*time.Second {
+		t.Fatalf("postHandshakeReadTimeoutForTarget(Cursor.exe) = %v, want 180s", got)
+	}
+	if got := postHandshakeReadTimeoutForTarget("104.18.32.47", "language_server.exe"); got != 180*time.Second {
+		t.Fatalf("postHandshakeReadTimeoutForTarget(language_server.exe) = %v, want 180s", got)
 	}
 	if got := postHandshakeReadTimeoutForTarget("www.youtube.com", "chrome.exe"); got != 6*time.Second {
 		t.Fatalf("postHandshakeReadTimeoutForTarget(youtube) = %v, want 6s", got)
@@ -214,8 +217,9 @@ func TestPostHandshakeReadTimeoutForTarget_WireDeadlines(t *testing.T) {
 		}
 	}
 
-	checkArmedDeadline("chat.qwen.ai", "com.android.chrome", 18*time.Second, 22*time.Second)
-	checkArmedDeadline("alogus.umeng.com", "com.qwen.app", 18*time.Second, 22*time.Second)
+	checkArmedDeadline("chat.qwen.ai", "com.android.chrome", 178*time.Second, 182*time.Second)
+	checkArmedDeadline("alogus.umeng.com", "com.qwen.app", 178*time.Second, 182*time.Second)
+	checkArmedDeadline("daily-cloudcode-pa.googleapis.com", "language_server.exe", 178*time.Second, 182*time.Second)
 	checkArmedDeadline("example.com", "chrome.exe", 4500*time.Millisecond, 7500*time.Millisecond)
 }
 

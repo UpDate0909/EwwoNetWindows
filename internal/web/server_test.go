@@ -162,7 +162,7 @@ func TestWebServerStatusAndStaticEmbeddedAssets(t *testing.T) {
 		t.Fatalf("udp_nodes_verified after SetNodeUDPSupported = %v (present=%v), want 1", st2["udp_nodes_verified"], ok)
 	}
 
-	// 2. Embedded static index.html must use v2.10.270, ewwo branding + about/donate links, have NO fonts.googleapis.com or UpDate0909, and set no-cache.
+	// 2. Embedded static index.html must use v2.10.271, ewwo branding + about/donate links, have NO fonts.googleapis.com or UpDate0909, and set no-cache.
 	idxReq := httptest.NewRequest(http.MethodGet, "/", nil)
 	idxRec := httptest.NewRecorder()
 	handler.ServeHTTP(idxRec, idxReq)
@@ -176,8 +176,8 @@ func TestWebServerStatusAndStaticEmbeddedAssets(t *testing.T) {
 	if strings.Contains(html, "fonts.googleapis.com") {
 		t.Fatalf("embedded index.html contains forbidden fonts.googleapis.com reference")
 	}
-	if !strings.Contains(html, "2.10.270") {
-		t.Fatalf("embedded index.html does not contain version 2.10.270")
+	if !strings.Contains(html, "2.10.271") {
+		t.Fatalf("embedded index.html does not contain version 2.10.271")
 	}
 	if !strings.Contains(html, "https://ewwonet.ewwo.workers.dev/") || !strings.Contains(html, "О программе") {
 		t.Fatalf("embedded index.html missing About site link")

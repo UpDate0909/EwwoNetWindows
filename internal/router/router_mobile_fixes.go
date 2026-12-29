@@ -9,7 +9,7 @@ import (
 	"ewwonet/internal/dns"
 )
 
-const aiPostHandshakeReadTimeout = 20 * time.Second
+const aiPostHandshakeReadTimeout = 180 * time.Second
 
 // shouldBypassAndroidForeignQUIC443ForOS reports whether Android TUN should reject
 // foreign UDP:443 (QUIC) regardless of UDP relay availability so mobile browsers and
@@ -91,7 +91,7 @@ func isAITimeoutTarget(targetLabel, appName string) bool {
 		if dns.IsLocalOrLAN(clean) || dns.IsRussianDomain(clean) || dns.IsConnectivityCheckDomain(clean) {
 			return false
 		}
-		for _, suffix := range []string{"umeng.com", "aliyun.com", "aliyuncs.com", "alicdn.com"} {
+		for _, suffix := range []string{"umeng.com", "aliyun.com", "aliyuncs.com", "alicdn.com", "jetski-webchannel.googleapis.com"} {
 			if clean == suffix || strings.HasSuffix(clean, "."+suffix) {
 				return true
 			}
@@ -105,8 +105,8 @@ func isAITimeoutTarget(targetLabel, appName string) bool {
 }
 
 // postHandshakeReadTimeoutForTarget returns the post-TLS-handshake read timeout for
-// overseasFirstWriteConn, giving AI/LLM streaming endpoints (20s) extra headroom over
-// standard general overseas targets (6s).
+// overseasFirstWriteConn, giving AI/LLM streaming endpoints (180s) headroom for slow
+// reasoning pauses and idle TLS 1.3 pre-connections over general overseas targets (6s).
 func postHandshakeReadTimeoutForTarget(targetLabel, appName string) time.Duration {
 	if isAITimeoutTarget(targetLabel, appName) {
 		return aiPostHandshakeReadTimeout
